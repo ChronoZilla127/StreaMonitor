@@ -1,0 +1,44 @@
+test_advertised_gap_is_not_downloaded_or_hidden (test_dreamcam_stability.DreamCamStability.test_advertised_gap_is_not_downloaded_or_hidden) ... ok
+test_assembly_failure_keeps_media_and_reports_failure (test_dreamcam_stability.DreamCamStability.test_assembly_failure_keeps_media_and_reports_failure) ... DreamCam HLS capture failed (OSError: injected assembly failure)
+DreamCam kept downloaded fragments in C:\Users\angel\AppData\Local\Temp\tmpqd8bge68\.dreamcam-0l85ppxv
+ok
+test_clock_reset_is_retained_without_guessing_elapsed_time (test_dreamcam_stability.DreamCamStability.test_clock_reset_is_retained_without_guessing_elapsed_time) ... ok
+test_contiguous_map_change_does_not_accumulate_av_drift (test_dreamcam_stability.DreamCamStability.test_contiguous_map_change_does_not_accumulate_av_drift) ... ok
+test_duplicate_within_capture_is_not_appended (test_dreamcam_stability.DreamCamStability.test_duplicate_within_capture_is_not_appended) ... DreamCam sequence 2 source moof counter 1 -> 3, attempts=1
+DreamCam sequence 2 video gaps=1, interval 2.200..4.200s, max=2.000s, attempts=1
+DreamCam sequence 2 audio gaps=1, interval 2.013..4.019s, max=2.005s, attempts=1
+ok
+test_existing_output_is_not_overwritten (test_dreamcam_stability.DreamCamStability.test_existing_output_is_not_overwritten) ... DreamCam HLS capture failed (FileExistsError: DreamCam output already exists)
+DreamCam kept downloaded fragments in C:\Users\angel\AppData\Local\Temp\tmpdym14tif\.dreamcam-c9_ljulm
+ok
+test_incompatible_init_fails_without_discarding_fragments (test_dreamcam_stability.DreamCamStability.test_incompatible_init_fails_without_discarding_fragments) ... DreamCam HLS capture failed (ValueError: DreamCam codec configuration changed; retained separate playlists for review)
+DreamCam kept downloaded fragments in C:\Users\angel\AppData\Local\Temp\tmpsb9rnffw\.dreamcam-smbt36l2
+ok
+test_initialization_and_http_errors_are_retried (test_dreamcam_stability.DreamCamStability.test_initialization_and_http_errors_are_retried) ... ok
+test_invalid_aac_is_retried_without_dropping_recovered_video (test_dreamcam_stability.DreamCamStability.test_invalid_aac_is_retried_without_dropping_recovered_video) ... DreamCam kept defective/recovered fragment evidence in C:\Users\angel\AppData\Local\Temp\tmp2a48jqlq\.dreamcam-5knp_2_c
+ok
+test_loss_discards_dependent_video_until_idr (test_dreamcam_stability.DreamCamStability.test_loss_discards_dependent_video_until_idr) ... ok
+test_map_change_and_discontinuity_preserve_clock_and_av_offset (test_dreamcam_stability.DreamCamStability.test_map_change_and_discontinuity_preserve_clock_and_av_offset) ... ok
+test_permanent_corruption_saves_rest_without_closing_gap (test_dreamcam_stability.DreamCamStability.test_permanent_corruption_saves_rest_without_closing_gap) ... DreamCam sequence 1 unavailable, playlist interval 2.000..4.000s, attempts=3 (invalid NAL unit size)
+DreamCam sequence 2 source moof counter 1 -> 3, attempts=1
+DreamCam sequence 2 video gaps=1, interval 2.200..4.200s, max=2.000s, attempts=1
+DreamCam sequence 2 audio gaps=1, interval 2.013..4.019s, max=2.005s, attempts=1
+DreamCam kept defective/recovered fragment evidence in C:\Users\angel\AppData\Local\Temp\tmp9njl66mv\.dreamcam-qlb1s94i
+ok
+test_received_timestamp_gap_is_preserved_for_both_tracks (test_dreamcam_stability.DreamCamStability.test_received_timestamp_gap_is_preserved_for_both_tracks) ... ok
+test_recovered_copy_is_used_and_bad_copy_retained (test_dreamcam_stability.DreamCamStability.test_recovered_copy_is_used_and_bad_copy_retained) ... DreamCam kept defective/recovered fragment evidence in C:\Users\angel\AppData\Local\Temp\tmpiigvodvh\.dreamcam-osu5pc91
+ok
+test_segmented_output_is_published_after_assembly (test_dreamcam_stability.DreamCamStability.test_segmented_output_is_published_after_assembly) ... ok
+test_shutdown_during_download_drains_and_assembles (test_dreamcam_stability.DreamCamStability.test_shutdown_during_download_drains_and_assembles) ... ok
+test_shutdown_with_only_invalid_media_reports_failure (test_dreamcam_stability.DreamCamStability.test_shutdown_with_only_invalid_media_reports_failure) ... DreamCam sequence 0 unavailable, playlist interval 0.000..2.000s, attempts=3 (invalid NAL unit size)
+DreamCam kept downloaded fragments in C:\Users\angel\AppData\Local\Temp\tmpmjr2c2ld\.dreamcam-qfv3b40a
+ok
+test_strict_boxes_offsets_and_nals (test_dreamcam_stability.DreamCamStability.test_strict_boxes_offsets_and_nals) ... ok
+test_default_sample_fields_and_signed_offsets (test_dreamcam_stability.MP4StructureTests.test_default_sample_fields_and_signed_offsets) ... ok
+test_sample_count_and_overlapping_offsets_are_rejected (test_dreamcam_stability.MP4StructureTests.test_sample_count_and_overlapping_offsets_are_rejected) ... ok
+test_tfdt_regression_and_moof_counter_wrap (test_dreamcam_stability.MP4StructureTests.test_tfdt_regression_and_moof_counter_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 18.596s
+
+OK

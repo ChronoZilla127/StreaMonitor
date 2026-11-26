@@ -1,0 +1,64 @@
+[
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\amandalee01-20261123-183627.mp4",
+    "start": 2722.753,
+    "duration": 458.1669999999999,
+    "exit": 3199971767,
+    "errors": [
+      "[aac @ 000002250dd1bd00] invalid band type",
+      "[aist#0:1/aac @ 000002250eac0d00] [dec:aac @ 000002250dd18400] Error submitting packet to decoder: Invalid data found when processing input",
+      "[aist#0:1/aac @ 000002250eac0d00] [dec:aac @ 000002250dd18400] Error processing packet in decoder: Invalid data found when processing input",
+      "[aist#0:1/aac @ 000002250eac0d00] [dec:aac @ 000002250dd18400] Task finished with error code: -1094995529 (Invalid data found when processing input)",
+      "[aist#0:1/aac @ 000002250eac0d00] [dec:aac @ 000002250dd18400] Terminating thread with return code -1094995529 (Invalid data found when processing input)"
+    ]
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\amandalee01-20261124-190402.mp4",
+    "start": 2378.582,
+    "duration": 7.666,
+    "exit": 0,
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\angelacianuro_-20261124-232409.mp4",
+    "start": 4815.034,
+    "duration": 11.366,
+    "exit": 0,
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261125-030229.mp4",
+    "start": 339.966,
+    "duration": 6.034,
+    "exit": 0,
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Reychellle-20261125-005655.mp4",
+    "start": 2117.8,
+    "duration": 4.165999999999713,
+    "exit": 3199971767,
+    "errors": [
+      "[h264 @ 000001ea96c53500] missing picture in access unit with size 23357",
+      "[h264 @ 000001ea94a08f40] error while decoding MB 14 47, bytestream -16",
+      "[h264 @ 000001ea94a08f40] slice type 32 too large at 2163711",
+      "[h264 @ 000001ea94a08f40] pps_id 3199971767 out of range",
+      "[h264 @ 000001ea94a2bc40] Invalid NAL unit size (160005872 > 44177).",
+      "[h264 @ 000001ea94a2bc40] Error splitting the input into NAL units.",
+      "[h264 @ 000001ea96990ac0] Invalid NAL unit size (-873038170 > 14524).",
+      "[h264 @ 000001ea96990ac0] Error splitting the input into NAL units.",
+      "[h264 @ 000001ea94a2e8c0] Invalid NAL unit size (389674429 > 29193).",
+      "[h264 @ 000001ea94a2e8c0] Error splitting the input into NAL units.",
+      "[h264 @ 000001ea97094940] Invalid NAL unit size (-1248831345 > 6070).",
+      "[h264 @ 000001ea97094940] Error splitting the input into NAL units.",
+      "[h264 @ 000001ea970b3100] Invalid NAL unit size (-1661744282 > 29226).",
+      "[h264 @ 000001ea970b3100] Error splitting the input into NAL units.",
+      "[h264 @ 000001ea970cd300] Invalid NAL unit size (-145939842 > 23353).",
+      "[h264 @ 000001ea970cd300] Error splitting the input into NAL units.",
+      "[vist#0:0/h264 @ 000001ea949c9780] [dec:h264 @ 000001ea971e5740] corrupt decoded frame",
+      "[vist#0:0/h264 @ 000001ea949c9780] [dec:h264 @ 000001ea971e5740] Error processing packet in decoder: Invalid data found when processing input",
+      "[vist#0:0/h264 @ 000001ea949c9780] [dec:h264 @ 000001ea971e5740] Task finished with error code: -1094995529 (Invalid data found when processing input)",
+      "[vist#0:0/h264 @ 000001ea949c9780] [dec:h264 @ 000001ea971e5740] Terminating thread with return code -1094995529 (Invalid data found when processing input)"
+    ]
+  }
+]
