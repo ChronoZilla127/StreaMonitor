@@ -236,7 +236,10 @@ def inspect_fragment(data, tracks):
                     first_flags = _uint(data, cursor, end)
                     cursor += 4
                 # Also bounds work for a malicious count with all defaults.
-                if not count or count > len(data):
+                # A run may contain no samples for this track in one moof.
+                # Reject zero-sized samples, not a legitimate empty run; the
+                # entire fragment must still contain samples for every track.
+                if count > len(data):
                     raise ValueError('invalid sample count')
                 for index in range(count):
                     values = [*defaults, 0]

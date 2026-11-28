@@ -4,12 +4,12 @@ import subprocess
 import tempfile
 from collections import Counter, deque
 from concurrent.futures import Future
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
 from queue import Empty, Queue, SimpleQueue
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 from time import monotonic, sleep
 from urllib.parse import urljoin, urlsplit
 
@@ -24,11 +24,15 @@ from streamonitor.enums import Status
 
 POLL_INTERVAL = 0.75
 VIDEO_TIMEOUT = 15
-MAX_PENDING = 12
+MAX_PENDING = 4
+MAX_BUFFERED = 12
 RECENT_SEGMENTS = 64
 FRAGMENT_TIMEOUT = 8
+FRAGMENT_RETRY_TIMEOUT = 4
+RETRY_QUEUE_LIMIT = 4
 FRAGMENT_SOCKET_TIMEOUT = 3
 FRAGMENT_ATTEMPTS = 3
+AAC_VALIDATION_TIMEOUT = 3
 
 
 @dataclass(frozen=True)
@@ -41,6 +45,23 @@ class _Fragment:
     discontinuity: bool
     tracks: dict = None
     timeline: float = 0
+    queued_at: float = field(default_factory=monotonic)
+
+
+@dataclass
+class _DownloadStats:
+    queue: float
+    budget: float
+    http: float = 0
+    validation: float = 0
+    received: int = 0
+    last_received: int = 0
+    expected: int = None
+
+    def details(self):
+        expected = self.expected if self.expected is not None else '?'
+        return (f'queue={self.queue:.2f}s http={self.http:.2f}s validation={self.validation:.2f}s '
+                f'bytes={self.last_received}/{expected} received_total={self.received} budget={self.budget:.1f}s')
 
 
 def _interval(start, duration):
@@ -155,6 +176,8 @@ def getVideoDreamCam(self, url, filename):
     jobs = Queue()
     progress = SimpleQueue()
     workers = []
+    retrying = set()
+    retry_lock = Lock()
     last_progress = monotonic()
     init_url = None
     init_path = None
@@ -169,27 +192,47 @@ def getVideoDreamCam(self, url, filename):
     timeline = 0
     tracks = None
     outcomes = Counter()
+    metrics = Counter()
+    last_slow_report = None
     timings = {}
     needs_keyframe = True
     previous = None
+    playlist_failure = None
 
     def stopping():
         return stop.is_set() or not self.running or self.quitting
 
+    def pending_count():
+        return sum(not future.done() for future, _ in tuple(pending))
+
+    def first_attempt_count():
+        with retry_lock:
+            return sum(not future.done() and future not in retrying for future, _ in tuple(pending))
+
     def fetch(session, target):
         return _Resource(*read_resource(session, target, monotonic() + FRAGMENT_TIMEOUT))
 
-    def read_resource(session, url, deadline):
+    def read_resource(session, url, deadline, stats=None):
+        if stats is not None:
+            stats.last_received, stats.expected = 0, None
         timeout = min(FRAGMENT_SOCKET_TIMEOUT, max(0.01, deadline - monotonic()))
         with session.get(url, headers=self.headers, cookies=self.cookies, stream=True,
                          timeout=timeout) as response:
             response.raise_for_status()
+            if stats is not None:
+                try:
+                    stats.expected = int(response.headers.get('Content-Length', ''))
+                except ValueError:
+                    pass
             read1 = getattr(response.raw, 'read1', None)
             # Read available bytes so a slow response cannot keep filling a large chunk indefinitely.
             chunks = (iter(lambda: read1(65536, decode_content=True), b'')
                       if read1 else response.iter_content(chunk_size=8192))
             data = bytearray()
             for chunk in chunks:
+                if stats is not None:
+                    stats.received += len(chunk)
+                    stats.last_received += len(chunk)
                 if monotonic() >= deadline:
                     raise requests.Timeout('DreamCam fragment download deadline reached')
                 data.extend(chunk)
@@ -219,50 +262,84 @@ def getVideoDreamCam(self, url, filename):
                 reason = str(error)
         raise ValueError('DreamCam initialization unavailable: ' + reason)
 
-    def download(session, fragment):
-        deadline = monotonic() + FRAGMENT_TIMEOUT
+    def validate(data, fragment):
+        if not _complete_mp4(data, b'moof', b'mdat'):
+            raise ValueError('incomplete moof/mdat')
+        invalid = _invalid_fmp4_fragment_reason(data)
+        if invalid:
+            raise ValueError(invalid)
+        timing = inspect_fragment(data, fragment.tracks)
+        if any(track.kind == 'audio' for track in fragment.tracks.values()):
+            # Raw AAC has no independent length prefix like AVC. Decode audio
+            # without probing video, using a budget independent of HTTP.
+            try:
+                _ffmpeg(directory, ['-nofind_stream_info', '-err_detect', 'explode', '-threads', '1', '-i', 'pipe:0',
+                                    '-map', '0:a:0', '-vn', '-f', 'null', '-'],
+                        input_data=fragment.init.read_bytes() + data, timeout=AAC_VALIDATION_TIMEOUT)
+            except subprocess.CalledProcessError:
+                raise ValueError('AAC decode validation failed') from None
+            except subprocess.TimeoutExpired:
+                raise ValueError('AAC validation deadline reached') from None
+            except OSError as error:
+                raise ValueError(f'AAC validation unavailable ({type(error).__name__})') from None
+        return timing
+
+    def download(fragment):
+        session = yield
+        queued = max(0, monotonic() - fragment.queued_at)
+        # Queueing consumes the recovery window too. Still give old media one
+        # bounded chance, without renewing its full HTTP budget on dequeue.
+        window = FRAGMENT_TIMEOUT + FRAGMENT_RETRY_TIMEOUT
+        budget = max(min(FRAGMENT_SOCKET_TIMEOUT, FRAGMENT_TIMEOUT), window - queued)
+        remaining = budget
+        stats = _DownloadStats(queued, budget)
         reason = 'download deadline reached'
         attempts = 0
         for attempt in range(FRAGMENT_ATTEMPTS):
-            if monotonic() >= deadline:
+            if remaining <= 0:
                 break
             if attempt:
-                sleep(min(0.15 * attempt, max(0, deadline - monotonic())))
-                if monotonic() >= deadline:
+                waiting = monotonic()
+                # Release this worker between attempts. Other fragments must
+                # get a first chance before an older request exhausts retries.
+                session = yield
+                elapsed = monotonic() - waiting
+                stats.queue += elapsed
+                remaining -= elapsed
+                if remaining <= 0:
+                    reason += '; retry budget exhausted in queue'
+                    break
+                waiting = monotonic()
+                sleep(min(0.15 * attempt, remaining / 10))
+                remaining -= monotonic() - waiting
+                if remaining <= 0:
                     break
             attempts += 1
             try:
-                data, _ = read_resource(session, fragment.url, deadline)
+                started = monotonic()
+                try:
+                    # Give each request its own deadline within the bounded
+                    # HTTP budget, leaving room for recovery after the first.
+                    deadline = started + min(FRAGMENT_TIMEOUT, remaining)
+                    data, _ = read_resource(session, fragment.url, deadline, stats)
+                finally:
+                    elapsed = monotonic() - started
+                    stats.http += elapsed
+                    remaining -= elapsed
             except requests.HTTPError as error:
                 status = error.response.status_code
                 reason = f'HTTP {status}'
                 if status not in (408, 429, 500, 502, 503, 504):
                     break
             except (requests.RequestException, ResponseReadError) as error:
-                reason = type(error).__name__
+                reason = 'download deadline reached' if type(error) is requests.Timeout else type(error).__name__
             else:
                 try:
-                    if not _complete_mp4(data, b'moof', b'mdat'):
-                        raise ValueError('incomplete moof/mdat')
-                    invalid = _invalid_fmp4_fragment_reason(data)
-                    if invalid:
-                        raise ValueError(invalid)
-                    timing = inspect_fragment(data, fragment.tracks)
-                    if any(track.kind == 'audio' for track in fragment.tracks.values()):
-                        # Raw AAC has no independent length prefix like AVC.
-                        # Decode only audio: bounded, inexpensive, and catches
-                        # damaged payloads whose MP4 sample sizes are intact.
-                        try:
-                            _ffmpeg(directory, ['-nofind_stream_info', '-err_detect', 'explode', '-threads', '1', '-i', 'pipe:0',
-                                                '-map', '0:a:0', '-vn', '-f', 'null', '-'],
-                                    input_data=fragment.init.read_bytes() + data,
-                                    timeout=max(0.01, deadline - monotonic()))
-                        except subprocess.CalledProcessError:
-                            raise ValueError('AAC decode validation failed') from None
-                        except subprocess.TimeoutExpired:
-                            raise ValueError('AAC validation deadline reached') from None
-                        except OSError as error:
-                            raise ValueError(f'AAC validation unavailable ({type(error).__name__})') from None
+                    started = monotonic()
+                    try:
+                        timing = validate(data, fragment)
+                    finally:
+                        stats.validation += monotonic() - started
                 except ValueError as error:
                     reason = str(error)
                     # Retain one defective copy, never overwrite a recovered valid copy.
@@ -272,31 +349,52 @@ def getVideoDreamCam(self, url, filename):
                         bad.with_suffix('.init.mp4').write_bytes(fragment.init.read_bytes())
                 else:
                     fingerprint = sha256(fragment.init.read_bytes() + data).digest()
-                    fragment.path.write_bytes(data)
                     completed = monotonic()
                     if fingerprint not in already_saved:
+                        fragment.path.write_bytes(data)
                         progress.put(completed)
                     if attempts > 1:
-                        self.logger.info('DreamCam sequence %s recovered on attempt %s, playlist interval %s (%s)',
-                                         fragment.sequence, attempts, _interval(fragment.timeline, fragment.duration), reason)
-                    return completed, fingerprint, timing, attempts, reason if attempts > 1 else None
-        self.logger.warning('DreamCam sequence %s unavailable, playlist interval %s, attempts=%s (%s)',
-                            fragment.sequence, _interval(fragment.timeline, fragment.duration), attempts, reason)
-        return None, None, None, attempts, reason
+                        self.logger.info('DreamCam sequence %s recovered on attempt %s, playlist interval %s (%s); %s pending=%s buffered=%s',
+                                         fragment.sequence, attempts, _interval(fragment.timeline, fragment.duration), reason,
+                                         stats.details(), pending_count(), len(pending))
+                    return completed, fingerprint, timing, attempts, reason if attempts > 1 else None, stats
+        self.logger.warning('DreamCam sequence %s unavailable, playlist interval %s, attempts=%s (%s); %s pending=%s buffered=%s',
+                            fragment.sequence, _interval(fragment.timeline, fragment.duration), attempts, reason,
+                            stats.details(), pending_count(), len(pending))
+        return None, None, None, attempts, reason, stats
 
     def worker():
         with requests.Session() as session:
-            while (job := jobs.get()) is not None:
-                result, fragment = job
-                if not result.set_running_or_notify_cancel():
-                    continue
+            while True:
+                job = jobs.get()
                 try:
-                    result.set_result(download(session, fragment))
-                except Exception as error:
-                    result.set_exception(error)
+                    if job is None:
+                        return
+                    result, fragment, transfer = job
+                    if transfer is None:
+                        if not result.set_running_or_notify_cancel():
+                            continue
+                        transfer = download(fragment)
+                        next(transfer)
+                    try:
+                        transfer.send(session)
+                    except StopIteration as completed:
+                        result.set_result(completed.value)
+                        with retry_lock:
+                            retrying.discard(result)
+                    except Exception as error:
+                        result.set_exception(error)
+                        with retry_lock:
+                            retrying.discard(result)
+                    else:
+                        with retry_lock:
+                            retrying.add(result)
+                        jobs.put((result, fragment, transfer))
+                finally:
+                    jobs.task_done()
 
     def collect():
-        nonlocal duplicates, last_progress, needs_keyframe, previous
+        nonlocal duplicates, last_progress, needs_keyframe, previous, last_slow_report
         while True:
             try:
                 last_progress = max(last_progress, progress.get_nowait())
@@ -309,13 +407,29 @@ def getVideoDreamCam(self, url, filename):
             except Exception as error:
                 self.logger.error('DreamCam sequence %s failed (%s: %s)', fragment.sequence, type(error).__name__, error)
                 result = None
+            if result is not None:
+                stats = result[-1]
+                metrics['fragments'] += 1
+                metrics['http'] += stats.http
+                metrics['validation'] += stats.validation
+                metrics['bytes'] += stats.received
+                metrics['queue_max'] = max(metrics['queue_max'], stats.queue)
             if result is None or result[0] is None:
                 outcomes['omitted'] += 1
                 needs_keyframe = True
                 continue
-            completed, fingerprint, timing, attempts, reason = result
+            completed, fingerprint, timing, attempts, reason, stats = result
+            slow = stats.queue > RETRY_QUEUE_LIMIT or stats.http > FRAGMENT_TIMEOUT * 0.75 or stats.validation > AAC_VALIDATION_TIMEOUT * 0.75
+            now = monotonic()
+            if attempts == 1 and slow and (last_slow_report is None or now - last_slow_report >= VIDEO_TIMEOUT):
+                self.logger.warning('DreamCam sequence %s slow processing; %s pending=%s buffered=%s',
+                                    fragment.sequence, stats.details(), pending_count(), len(pending))
+                last_slow_report = now
             if fingerprint in already_saved:
                 duplicates += 1
+                # Two workers can finish the same bytes before collect() adds
+                # their fingerprint. Remove only this verified duplicate copy.
+                fragment.path.unlink(missing_ok=True)
                 continue
             same_epoch = previous is not None and fragment.init == previous.init and not fragment.discontinuity
             if previous is None or not same_epoch or fragment.sequence != previous.sequence + 1:
@@ -370,11 +484,17 @@ def getVideoDreamCam(self, url, filename):
             with requests.Session() as session:
                 while not stopping():
                     collect()
-                    if monotonic() - last_progress >= VIDEO_TIMEOUT:
+                    # Allow an active recovery to finish its HTTP/audio budget
+                    # before the no-progress watchdog ends the capture.
+                    recovery_limit = (FRAGMENT_TIMEOUT + FRAGMENT_RETRY_TIMEOUT
+                                      + FRAGMENT_ATTEMPTS * AAC_VALIDATION_TIMEOUT + FRAGMENT_SOCKET_TIMEOUT)
+                    idle_limit = max(VIDEO_TIMEOUT, recovery_limit) if pending else VIDEO_TIMEOUT
+                    if monotonic() - last_progress >= idle_limit:
                         self.logger.warning('DreamCam HLS supplied no new complete segments for %s seconds (%s already saved)',
-                                            VIDEO_TIMEOUT, duplicates)
+                                            idle_limit, duplicates)
                         break
                     reading_playlist = True
+                    request_started = monotonic()
                     try:
                         response = fetch(session, url)
                         reading_playlist = False
@@ -391,7 +511,10 @@ def getVideoDreamCam(self, url, filename):
                                 next_sequence = start[0].media_sequence
 
                         for segment in segments:
-                            if stopping() or len(pending) >= MAX_PENDING:
+                            # Retries share workers but not the admission slots
+                            # for first attempts. Keep the total reorder queue
+                            # bounded, including completed out-of-order media.
+                            if stopping() or len(pending) >= MAX_BUFFERED or first_attempt_count() >= MAX_PENDING:
                                 break
                             if segment.media_sequence < next_sequence:
                                 continue
@@ -424,7 +547,9 @@ def getVideoDreamCam(self, url, filename):
                                                  segment.duration, segment.discontinuity, tracks, timeline)
                             result = Future()
                             pending.append((result, fragment))
-                            jobs.put((result, fragment))
+                            metrics['pending_max'] = max(metrics['pending_max'], pending_count())
+                            metrics['buffered_max'] = max(metrics['buffered_max'], len(pending))
+                            jobs.put((result, fragment, None))
                             next_sequence = sequence + 1
                             timeline += segment.duration
                         if playlist.is_endlist and (not segments or next_sequence > segments[-1].media_sequence):
@@ -432,13 +557,16 @@ def getVideoDreamCam(self, url, filename):
                     except requests.HTTPError as error:
                         status = error.response.status_code
                         if reading_playlist and status in (403, 404, 410, 429):
+                            playlist_failure = status
                             if status == 429:
                                 self.sc = Status.RATELIMIT
                                 self.ratelimit = True
                             self.logger.info('DreamCam playlist returned HTTP %s', status)
                             break
                     except (requests.RequestException, ResponseReadError) as error:
-                        self.logger.debug('DreamCam HLS request failed (%s)', type(error).__name__)
+                        self.logger.debug('DreamCam HLS %s request failed (%s, %.2fs)',
+                                          'playlist' if reading_playlist else 'initialization',
+                                          type(error).__name__, monotonic() - request_started)
                     stop.wait(POLL_INTERVAL)
         except (OSError, ValueError, KeyError) as error:
             self.logger.warning('DreamCam capture ended (%s: %s)', type(error).__name__, error)
@@ -447,6 +575,9 @@ def getVideoDreamCam(self, url, filename):
             # valid work merely because stop was requested during another job.
             if pending:
                 self.logger.info('DreamCam finishing %s pending fragment(s) before assembly', len(pending))
+            # Retries re-enter the same queue. Drain them before placing stop
+            # markers, otherwise a worker could leave a resumed job behind.
+            jobs.join()
             for thread in workers:
                 jobs.put(None)
             for thread in workers:
@@ -455,10 +586,21 @@ def getVideoDreamCam(self, url, filename):
 
         self.logger.info('DreamCam capture: accepted=%s, duplicates=%s, omitted=%s, recovered=%s', len(recorded), duplicates,
                          outcomes['omitted'], outcomes['recovered'])
+        if metrics['fragments']:
+            self.logger.info('DreamCam timing: queue_max=%.2fs http_avg=%.2fs validation_avg=%.2fs received_bytes=%s pending_max=%s buffered_max=%s',
+                             metrics['queue_max'], metrics['http'] / metrics['fragments'],
+                             metrics['validation'] / metrics['fragments'], metrics['bytes'], metrics['pending_max'], metrics['buffered_max'])
 
         if not recorded:
             if not stopping() and self.sc == Status.PUBLIC:
-                self.defer_download_attempt(2)
+                if playlist_failure in (403, 404, 410):
+                    self.logger.info('DreamCam media playlist unavailable; retry in %s seconds after checking status', VIDEO_TIMEOUT)
+                    self.defer_download_attempt(VIDEO_TIMEOUT)
+                elif duplicates and not outcomes['omitted']:
+                    self.logger.info('DreamCam supplied only already-saved fragments; retry in %s seconds', VIDEO_TIMEOUT)
+                    self.defer_download_attempt(VIDEO_TIMEOUT)
+                else:
+                    self.defer_download_attempt(2)
             return stopping() and not outcomes['omitted']
         _assemble(directory, recorded, filename, timings)
         saved_fingerprints.extend(recorded_fingerprints)
