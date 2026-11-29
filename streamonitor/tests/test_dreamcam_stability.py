@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from collections import deque
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -146,6 +147,17 @@ def shift(data, seconds, tracks):
 
 @unittest.skipUnless(FFMPEG and FFPROBE, 'set DREAMCAM_TEST_FFMPEG and DREAMCAM_TEST_FFPROBE')
 class DreamCamStability(unittest.TestCase):
+    def observe_pending(self):
+        sizes = []
+
+        class ObservedDeque(deque):
+            def append(self, item):
+                super().append(item)
+                if self.maxlen is None:
+                    sizes.append((sum(not future.done() for future, _ in self), len(self)))
+
+        return patch.object(dc, 'deque', ObservedDeque), sizes
+
     @classmethod
     def setUpClass(cls):
         cls.fixture = tempfile.TemporaryDirectory()
@@ -455,13 +467,13 @@ class DreamCamStability(unittest.TestCase):
         routes, fragments, init = self.long_routes()
         for number in range(dc.MAX_PENDING):
             routes[f'/s{number}'] = [_TruncatedResponse(fragments[number]), fragments[number]]
-        with self.assertLogs('dreamcam-test', 'INFO') as logs:
+        observe, sizes = self.observe_pending()
+        with observe:
             ok, calls = self.capture(routes)
         self.assertTrue(ok)
         for number in range(dc.MAX_PENDING):
             self.assertEqual(calls[f'/s{number}'], 2)
-        summary = next(line for line in logs.output if 'DreamCam timing:' in line)
-        pending = int(summary.split('pending_max=')[1].split()[0])
+        pending = max(count for count, _ in sizes)
         self.assertGreater(pending, dc.MAX_PENDING)
         self.assertLessEqual(pending, dc.MAX_BUFFERED)
         with patch.object(self, 'init', init):
@@ -513,12 +525,12 @@ class DreamCamStability(unittest.TestCase):
         routes, fragments, init = self.long_routes()
         for number in (0, 1):
             routes[f'/s{number}'] = [_SlowResponse(fragments[number], 0.045), fragments[number]]
+        observe, sizes = self.observe_pending()
         with patch.object(dc, 'FRAGMENT_TIMEOUT', 0.24), patch.object(dc, 'FRAGMENT_RETRY_TIMEOUT', 0.24), \
-                patch.object(dc, 'FRAGMENT_SOCKET_TIMEOUT', 0.1), self.assertLogs('dreamcam-test', 'INFO') as logs:
+                patch.object(dc, 'FRAGMENT_SOCKET_TIMEOUT', 0.1), observe:
             ok, _ = self.capture(routes)
         self.assertTrue(ok)
-        summary = next(line for line in logs.output if 'DreamCam timing:' in line)
-        pending = int(summary.split('pending_max=')[1].split()[0])
+        pending = max(count for count, _ in sizes)
         self.assertGreaterEqual(pending, dc.MAX_PENDING)
         self.assertLessEqual(pending, dc.MAX_BUFFERED)
         self.assertEqual(len([p for p in self.packets() if p['stream_index'] == 0]), 160)
@@ -544,16 +556,16 @@ class DreamCamStability(unittest.TestCase):
             # is still fully decoded and its A/V timestamps checked below.
             if input_data is None:
                 return remux(directory, args, timeout=timeout)
+        observe, sizes = self.observe_pending()
         with patch.object(dc, 'FRAGMENT_TIMEOUT', 0.65), patch.object(dc, 'FRAGMENT_RETRY_TIMEOUT', 0.25), \
                 patch.object(dc, 'FRAGMENT_SOCKET_TIMEOUT', 0.12), \
-                patch.object(dc, '_ffmpeg', remux_without_audio_probe), self.assertLogs('dreamcam-test', 'INFO') as logs:
+                patch.object(dc, '_ffmpeg', remux_without_audio_probe), observe, self.assertLogs('dreamcam-test', 'INFO') as logs:
             ok, calls = self.capture(routes)
         self.assertTrue(ok)
         self.assertEqual(calls['/s0'], 2)
         self.assertEqual(len([p for p in self.packets() if p['stream_index'] == 0]), 160)
         self.assertFalse(any('left the playlist' in line for line in logs.output))
-        summary = next(line for line in logs.output if 'DreamCam timing:' in line)
-        buffered = int(summary.split('buffered_max=')[1])
+        buffered = max(count for _, count in sizes)
         self.assertGreater(buffered, dc.MAX_PENDING)
         self.assertLessEqual(buffered, dc.MAX_BUFFERED)
         with patch.object(self, 'init', init):

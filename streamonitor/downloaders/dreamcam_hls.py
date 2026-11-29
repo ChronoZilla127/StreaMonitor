@@ -192,7 +192,6 @@ def getVideoDreamCam(self, url, filename):
     timeline = 0
     tracks = None
     outcomes = Counter()
-    metrics = Counter()
     last_slow_report = None
     timings = {}
     needs_keyframe = True
@@ -407,13 +406,6 @@ def getVideoDreamCam(self, url, filename):
             except Exception as error:
                 self.logger.error('DreamCam sequence %s failed (%s: %s)', fragment.sequence, type(error).__name__, error)
                 result = None
-            if result is not None:
-                stats = result[-1]
-                metrics['fragments'] += 1
-                metrics['http'] += stats.http
-                metrics['validation'] += stats.validation
-                metrics['bytes'] += stats.received
-                metrics['queue_max'] = max(metrics['queue_max'], stats.queue)
             if result is None or result[0] is None:
                 outcomes['omitted'] += 1
                 needs_keyframe = True
@@ -547,8 +539,6 @@ def getVideoDreamCam(self, url, filename):
                                                  segment.duration, segment.discontinuity, tracks, timeline)
                             result = Future()
                             pending.append((result, fragment))
-                            metrics['pending_max'] = max(metrics['pending_max'], pending_count())
-                            metrics['buffered_max'] = max(metrics['buffered_max'], len(pending))
                             jobs.put((result, fragment, None))
                             next_sequence = sequence + 1
                             timeline += segment.duration
@@ -586,10 +576,6 @@ def getVideoDreamCam(self, url, filename):
 
         self.logger.info('DreamCam capture: accepted=%s, duplicates=%s, omitted=%s, recovered=%s', len(recorded), duplicates,
                          outcomes['omitted'], outcomes['recovered'])
-        if metrics['fragments']:
-            self.logger.info('DreamCam timing: queue_max=%.2fs http_avg=%.2fs validation_avg=%.2fs received_bytes=%s pending_max=%s buffered_max=%s',
-                             metrics['queue_max'], metrics['http'] / metrics['fragments'],
-                             metrics['validation'] / metrics['fragments'], metrics['bytes'], metrics['pending_max'], metrics['buffered_max'])
 
         if not recorded:
             if not stopping() and self.sc == Status.PUBLIC:

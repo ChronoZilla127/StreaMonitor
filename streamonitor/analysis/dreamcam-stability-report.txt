@@ -184,8 +184,9 @@ dreamcam-test-results.txt. py_compile y git diff --check también se verifican.
 Las pruebas HTTP requieren permitir el servidor local; el sandbox bloqueó la
 primera ejecución sin esa capacidad. Se repitieron con acceso local permitido.
 
-La auditoría de archivos se reproduce con dreamcam_audit.py --ffprobe RUTA
---output informe.json ARCHIVO...; utiliza las rutas indicadas de grabaciones.
+La auditoría de archivos se realizó con la herramienta temporal dreamcam_audit.py.
+Esa herramienta y el colector del navegador se retiraron el 2026-11-29;
+se conservan los resultados históricos y las pruebas de estabilidad del descargador.
 
 7. Limitaciones pendientes
 
