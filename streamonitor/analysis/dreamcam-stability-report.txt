@@ -1,0 +1,214 @@
+Auditoría y mejoras de estabilidad de DreamCam 2D — 2026-11-26
+
+1. Alcance y estado inicial
+
+Repositorio real: D:\Pruebas. Rama confirmada: codex/camsoda-custom-hls.
+HEAD inicial: a40bfad. El árbol estaba limpio antes de editar. No se cambió de
+rama, no se hicieron commits y no se modificaron grabaciones existentes.
+
+Se revisaron sites/dreamcam.py, downloaders/dreamcam_hls.py,
+downloaders/hls.py, bot.py y clean_exit.py. Solo se modifica el descargador
+DreamCam y se añade su inspector MP4, pruebas y resultados de auditoría.
+DreamCamVR sustituye getVideoDreamCam por getVideoWSSVR y no usa esta ruta.
+
+DreamCam consulta broadcastStatus con timeout y selecciona la URL online de
+video2D. Bot.run ejecuta el descargador sincrónicamente dentro del hilo del bot.
+Bot.stop solicita detenerlo y marca running/quitting; CleanExit espera hasta
+que ese hilo termina. Por tanto, el vaciado y el ensamblado deben permanecer
+dentro de getVideoDreamCam. No fue necesario cambiar el cierre compartido.
+
+Se revisó también 3558208, que eliminó los JSON de diagnóstico de DreamCam.
+Se conserva esa decisión: el descargador registra avisos y un resumen en el
+logger, sin generar JSON. Los JSON junto a este informe son resultados de
+esta auditoría offline, no una nueva función de las grabaciones.
+
+2. Cobertura exacta de d6622ab
+
+Añadió _iter_mp4_boxes y _invalid_fmp4_fragment_reason a hls.py. El segundo
+detecta tamaños explícitos cero en trun y algunos truncamientos de sus campos
+cuando existe sample-size-present. No valida muestras con tamaño heredado de
+tfhd/trex, offsets hacia mdat, cobertura completa de cajas anidadas, unidades
+NAL, referencias entre fotogramas, tfdt/PTS/DTS ni continuidad entre segmentos.
+DreamCam ya comprobaba la integridad de las cajas superiores y reutilizaba
+esa comprobación compartida. Se conserva; la validación nueva se añade en
+dreamcam_mp4.py sin alterar el HLS de otros sitios.
+
+3. Evidencia de las grabaciones
+
+Se analizaron las 35 grabaciones indicadas, excluyendo Salome, Lizzy, Victoria
+y Yeka: 10.115.392 paquetes. El script dreamcam_audit.py lee metadatos y tablas
+de paquetes con ffprobe y comprueba los prefijos NAL directamente en el archivo
+mediante mmap. No modifica medios. Detalles, offsets y timestamps en
+dreamcam-media-audit.json.
+
+Umbrales de cadencia: video > 1 s; audio > 0,1 s. Estos umbrales sirven para
+diagnóstico, no para afirmar que los archivos restantes son perfectos.
+
+Archivo                                  NAL inválidos  Video largo   Audio largo
+angelacianuro_-20261124-232409.mp4          0             183 / 7,366s  287 / 2,027s
+amandalee01-20261123-183627.mp4             17            5 / 2,033s    5 / 2,027s
+amandalee01-20261124-190402.mp4             0             15 / 3,666s   18 / 2,006s
+BellaRush-20261125-030229.mp4               0             1 / 2,034s    1 / 2,027s
+Reychellle-20261125-005655.mp4              6             0             0
+
+Cada celda de duraciones largas indica cantidad / máximo. En esos MP4 las
+pausas están representadas como duraciones de muestra extendidas. No aparecen
+como huecos adicionales al restar al DTS siguiente la duración del paquete
+anterior. Buscar solo ese último tipo de hueco habría pasado por alto el
+problema. No se encontraron regresiones de DTS con este análisis.
+
+Amanda: NAL inválidos a 2724,753–2724,787 s y 3178,453–3178,920 s.
+Reychellle: NAL inválidos a 2119,800–2119,966 s. Son 23 muestras en total.
+Los mensajes de ffprobe reproducen Invalid NAL unit size y missing picture.
+La decodificación acotada del primer intervalo afectado de Amanda encontró
+además AAC inválido: invalid band type. Reychellle falla al decodificar AVC.
+
+dreamcam-decode-windows.json contiene cinco comprobaciones con FFmpeg -xerror:
+los dos archivos corruptos fallan; las ventanas de la pausa máxima de Angela,
+Amanda del 24 y BellaRush se decodifican sin errores. Esto demuestra por qué
+decodificar correctamente tampoco prueba fluidez. No se decodificaron de
+principio a fin todas las horas de las 35 grabaciones.
+
+El dato aportado de 182 pausas coincidentes con una captura independiente de
+Angela es evidencia de un problema anterior al descargador. Esta auditoría
+reproduce las 183 pausas y su máximo, pero no repite la alineación por audio:
+esa otra captura y los fragmentos HTTP históricos no están disponibles aquí.
+No se atribuyen los NAL inválidos de Amanda/Reychellle a la red ni al ensamblado
+sin esas fuentes. Un MP4 final conserva el resultado, no toda la procedencia
+de sus bytes, inicializaciones y tablas originales.
+
+Se consultó el API público actual de Amanda, Reychellle, Angela y BellaRush:
+respondió HTTP 200 con video2D offline en los cuatro casos. No fue posible
+contrastar el nuevo inspector con fragmentos vivos de esas emisiones.
+
+4. Riesgos locales identificados y correcciones
+
+- Validación de inicialización: tracks, escalas temporales, defaults trex,
+  configuración AVC y longitud de sus prefijos NAL. Las ediciones temporales
+  simples se incluyen al interpretar PTS, conservando el desfase A/V.
+- Validación de fragmentos: cajas completas, tfhd/trun/tfdt, versiones y campos,
+  tamaño/duración de muestra explícitos o heredados, offsets firmados y bases,
+  pertenencia a mdat, offsets solapados, regresiones de DTS y contadores mfhd,
+  incluyendo el wrap de 32 bits. NAL completos, cabeceras válidas y presencia
+  de una imagen por muestra AVC; se comprueba IDR real para recuperar video.
+- El tamaño correcto de una muestra AAC no prueba que su contenido sea válido.
+  Se decodifica solamente audio con FFmpeg, sin sondear video, con un límite
+  de tiempo. Se justifica por el AAC corrupto encontrado en Amanda. No se
+  recodifica ni se sustituye el audio almacenado; esta salida se descarta.
+- Hasta tres intentos dentro de un presupuesto nominal de ocho segundos por
+  fragmento, con esperas breves. HTTP 404/410 y otros errores terminales no se
+  reintentan. Se consulta la disponibilidad real de la URL: salir de la ventana
+  del playlist no prueba que el CDN haya retirado ya el fragmento. Las lecturas
+  de playlist e init también tienen comprobación de plazo total, además del
+  timeout de socket. Un read en curso puede extender el plazo hasta su timeout.
+- Solo se escribe el .m4s aceptado cuando pasan las comprobaciones; un intento
+  defectuoso no sobrescribe una copia válida. Se conserva la primera copia
+  rechazada en .bad, con su .init.mp4 para revisión. Los init tienen reintentos.
+- Tras pérdida, solapamiento o cambio de inicialización se espera un fragmento
+  que comience con IDR. No se admiten fotogramas dependientes de datos perdidos.
+  La captura continúa con los fragmentos siguientes; no se aborta por una única
+  muestra defectuosa. Una excepción de un worker tampoco impide recoger el resto.
+- La deduplicación anterior no actualizaba el conjunto dentro de la captura.
+  Ahora sí lo hace; la huella incluye init y fragmento. Los duplicados no
+  mantienen artificialmente vivo el indicador de progreso.
+- Se registran secuencia HLS, cambios de contador moof, huecos de video/audio,
+  intervalo de reloj de origen y resultado/intentos de recuperación. Los GAP
+  anunciados se registran sin descargarlos. Si una secuencia desaparece antes
+  de conocer su duración, el intervalo se declara desconocido.
+
+5. Ensamblado, sincronización y cierre
+
+La concatenación anterior reconstruía el comienzo de cada grupo desde la
+duración de la parte previa. Esa duración no conserva necesariamente un hueco
+entre inicializaciones ni el comienzo común de pistas con extremos distintos.
+La ruta nueva conserva los PTS/DTS recibidos con copyts y una única traslación
+común de origen; no fija FPS, duplica imágenes ni rellena silencios. Entre
+grupos compatibles se usa la diferencia entre sus orígenes comunes, incluyendo
+las ediciones del init. No se usa la duración máxima de la parte para decidir
+el inicio de la siguiente. La normalización común no altera el desfase A/V.
+
+Si cambia la configuración del códec/edición o el reloj retrocede entre
+períodos, el ensamblado devuelve fallo y conserva init, fragmentos y playlists
+separados. No intenta deducir el tiempo real transcurrido desde EXTINF ni unir
+configuraciones incompatibles. No hay recodificación automática.
+
+El cierre anterior imponía cinco segundos globales a todos los trabajos.
+Ahora se deja terminar la cola acotada con dos workers; cada descarga mantiene
+su propio presupuesto y después se realiza el ensamblado. CleanExit espera ese
+mismo hilo. El proceso FFmpeg de ensamblado no se mata al detener el bot.
+El cierre puede tardar mientras termina esa cola y FFmpeg.
+
+La salida se genera primero dentro del directorio de trabajo. Los errores de
+FFmpeg, incluso stderr de nivel error con salida cero, impiden publicarla como
+archivo final. Se comprueba que exista contenido y que el destino no exista;
+se conservan las salidas segmentadas configuradas por el usuario. Un archivo
+existente no se sobrescribe. Si falla el ensamblado se devuelve False y se
+retienen todos los medios necesarios. Cerrar con solo datos inválidos también
+devuelve False. Las huellas de capturas previas se actualizan tras el éxito.
+
+Si el archivo final se guardó correctamente, se elimina la copia temporal
+completa. Cuando hubo corrupción se conservan únicamente los pares defectuoso/
+recuperado y su init, evitando duplicar en disco toda una grabación de horas.
+
+Referencia primaria de las opciones temporales y de concatenación:
+https://ffmpeg.org/ffmpeg.html (copyts, start_at_zero, dts_delta_threshold)
+https://ffmpeg.org/ffmpeg-formats.html#concat (duración y ajuste de timestamps)
+
+6. Verificación reproducible
+
+Python 3.12.10. FFmpeg/ffprobe n9.0.2-17-g2a571b6068-20260930, disponibles en
+D:\CaptureGem-2.14.14-Windows\bin. No se instalaron dependencias ni binarios.
+
+Desde D:\Pruebas\streamonitor, en PowerShell:
+
+$env:PYTHONPATH='D:/Pruebas'
+$env:DREAMCAM_TEST_FFMPEG='D:/CaptureGem-2.14.14-Windows/bin/ffmpeg.exe'
+$env:DREAMCAM_TEST_FFPROBE='D:/CaptureGem-2.14.14-Windows/bin/ffprobe.exe'
+& C:/Users/angel/AppData/Local/Python/pythoncore-3.12-64/python.exe -m unittest discover -s tests -p test_dreamcam_stability.py -v
+
+21 pruebas: tamaños/defaults, offsets firmados y solapados, count truncado,
+NAL inválidos o sin imagen, wrap mfhd, regresiones tfdt, init truncado, HTTP
+transitorio/terminal, AAC inválido recuperable, corrupción permanente,
+espera de IDR, duplicados, GAP anunciado, hueco recibido de 13 segundos,
+cambio de init contiguo y con hueco, reset de reloj/configuración incompatible,
+salidas segmentadas, destino existente y fallo de ensamblado.
+
+Se comparan todos los PTS/DTS de ambas pistas con la entrada de referencia,
+permitiendo solo un origen común y una tolerancia de 1 ms; se comprueban los
+recuentos de paquetes y se decodifican las salidas sintéticas. La prueba de
+CleanExit detiene durante una descarga que dura más de cinco segundos y exige
+que la descarga y el ensamblado terminen antes de retornar. También se prueba
+el cierre con datos exclusivamente inválidos. Resultados completos en
+dreamcam-test-results.txt. py_compile y git diff --check también se verifican.
+
+Las pruebas HTTP requieren permitir el servidor local; el sandbox bloqueó la
+primera ejecución sin esa capacidad. Se repitieron con acceso local permitido.
+
+La auditoría de archivos se realizó con la herramienta temporal dreamcam_audit.py.
+Esa herramienta y el colector del navegador se retiraron el 2026-11-29;
+se conservan los resultados históricos y las pruebas de estabilidad del descargador.
+
+7. Limitaciones pendientes
+
+- Para recuperar imágenes que nunca llegaron, o una emisión que entrega la
+  misma muestra corrupta en todos los intentos, hace falta otra copia o variante.
+  No se pueden reconstruir esos datos cambiando FPS o timestamps.
+- Se descarta el fragmento completo si no puede validarse, aunque contenga otras
+  muestras buenas. La recuperación empieza en el siguiente fragmento que abra
+  con IDR; no se reescriben tablas para rescatar un IDR interno a ese fragmento.
+- El inspector AVC valida estructura y NAL, no toda la semántica de los slices
+  ni todos los errores de entropía con tamaños correctos. No se añade una
+  decodificación continua completa de video al camino de captura. Tampoco se
+  demuestra sincronía labial de grabaciones históricas sin una referencia.
+- La comprobación AAC añade un proceso breve por fragmento y está acotada por
+  plazo; no se midió la carga de muchas emisiones 4K simultáneas ni una sesión
+  viva prolongada. Los casos disponibles para consulta estaban offline.
+- AVC/AAC, una descripción por pista y ediciones simples son el alcance actual.
+  Un proveedor que cambie init reutilizando la misma URL sin MAP nuevo ni
+  discontinuidad no permite identificar ese cambio de forma fiable aquí.
+- Un reset de reloj sin referencia temporal fiable y un cambio de configuración
+  incompatible quedan como captura conservada para revisión, sin un único MP4
+  final. Unirlos requiere evidencia adicional de tiempo o una reconstrucción
+  específica, posiblemente recodificación; no se aplica a ciegas.
+- Los archivos históricos siguen intactos y conservan sus defectos. La causa
+  exacta de sus NAL/AAC corruptos no queda demostrada sin fragmentos originales.

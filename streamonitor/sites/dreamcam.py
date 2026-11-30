@@ -38,6 +38,10 @@ class DreamCam(Bot):
         self.lastInfo = r.json()
 
         if self.lastInfo["broadcastStatus"] in ["public"]:
+            # A public room may have no online 2D stream. Avoid sending the
+            # bot into its download-error path when there is no usable URL.
+            if self._stream_type == 'video2D' and not self.getVideoUrl():
+                return Status.OFFLINE
             return Status.PUBLIC
         if self.lastInfo["broadcastStatus"] in ["private"]:
             return Status.PRIVATE

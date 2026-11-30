@@ -1,0 +1,3855 @@
+[
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Alicebenett-20261124-180159.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3654.000000",
+        "nb_frames": "109620"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.005000",
+        "duration": "3653.995000",
+        "nb_frames": "171281"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 280901,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Alicebenett-20261124-190403.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "552.000000",
+        "nb_frames": "16560"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "552.000000",
+        "nb_frames": "25875"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 42435,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Alicebenett-20261124-195859.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3744.000000",
+        "nb_frames": "112320"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "3744.000000",
+        "nb_frames": "175500"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 287820,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Alicebenett-20261124-223227.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.006000",
+        "duration": "1550.000000",
+        "nb_frames": "46500"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "1549.995000",
+        "nb_frames": "72656"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 119156,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\amandalee01-20261123-183627.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.020000",
+        "duration": "19629.000000",
+        "nb_frames": "588570"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "19629.013000",
+        "nb_frames": "919641"
+      }
+    ],
+    "invalid_nal": [
+      {
+        "pts": 2724.753,
+        "dts": 2724.753,
+        "pos": 1745388996,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 2724.787,
+        "dts": 2724.787,
+        "pos": 1745410541,
+        "size": 20851,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.453,
+        "dts": 3178.453,
+        "pos": 2036497419,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.487,
+        "dts": 3178.487,
+        "pos": 2036518978,
+        "size": 20851,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.52,
+        "dts": 3178.52,
+        "pos": 2036540570,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.553,
+        "dts": 3178.553,
+        "pos": 2036561780,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.587,
+        "dts": 3178.587,
+        "pos": 2036583285,
+        "size": 20938,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.62,
+        "dts": 3178.62,
+        "pos": 2036604543,
+        "size": 20762,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.653,
+        "dts": 3178.653,
+        "pos": 2036625993,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.687,
+        "dts": 3178.687,
+        "pos": 2036647151,
+        "size": 20851,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.72,
+        "dts": 3178.72,
+        "pos": 2036668663,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.753,
+        "dts": 3178.753,
+        "pos": 2036690189,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.787,
+        "dts": 3178.787,
+        "pos": 2036711370,
+        "size": 20851,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.82,
+        "dts": 3178.82,
+        "pos": 2036732884,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.853,
+        "dts": 3178.853,
+        "pos": 2036754057,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.887,
+        "dts": 3178.887,
+        "pos": 2036775610,
+        "size": 20851,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 3178.92,
+        "dts": 3178.92,
+        "pos": 2036796820,
+        "size": 20850,
+        "reason": "invalid NAL unit size"
+      }
+    ],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [
+      {
+        "track": "video",
+        "start": 1677.62,
+        "duration": 2.033
+      },
+      {
+        "track": "audio",
+        "start": 1677.632,
+        "duration": 2.005
+      },
+      {
+        "track": "video",
+        "start": 1697.62,
+        "duration": 2.033
+      },
+      {
+        "track": "audio",
+        "start": 1697.621,
+        "duration": 2.027
+      },
+      {
+        "track": "video",
+        "start": 8295.12,
+        "duration": 2.033
+      },
+      {
+        "track": "audio",
+        "start": 8295.125,
+        "duration": 2.027
+      },
+      {
+        "track": "video",
+        "start": 8521.62,
+        "duration": 2.033
+      },
+      {
+        "track": "audio",
+        "start": 8521.621,
+        "duration": 2.027
+      },
+      {
+        "track": "video",
+        "start": 12242.92,
+        "duration": 2.033
+      },
+      {
+        "track": "audio",
+        "start": 12242.923,
+        "duration": 2.026
+      }
+    ],
+    "packets": 1508211,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 30,
+    "ffprobe_errors_tail": [
+      "[h264 @ 0000013fb18c0100] Invalid NAL unit size (1123894460 > 20846).",
+      "[h264 @ 0000013fb18c0100] missing picture in access unit with size 20850",
+      "[h264 @ 0000013fb18c0100] Invalid NAL unit size (1610484520 > 20847).",
+      "[h264 @ 0000013fb18c0100] missing picture in access unit with size 20851",
+      "[h264 @ 0000013fb18c0100] Invalid NAL unit size (124389940 > 20846).",
+      "[h264 @ 0000013fb18c0100] missing picture in access unit with size 20850",
+      "[h264 @ 0000013fb18c0100] Invalid NAL unit size (-378023339 > 20846).",
+      "[h264 @ 0000013fb18c0100] missing picture in access unit with size 20850",
+      "[h264 @ 0000013fb18c0100] Invalid NAL unit size (2012813310 > 20847).",
+      "[h264 @ 0000013fb18c0100] missing picture in access unit with size 20851",
+      "[h264 @ 0000013fb18c0100] Invalid NAL unit size (-1394811605 > 20846).",
+      "[h264 @ 0000013fb18c0100] missing picture in access unit with size 20850"
+    ]
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\amandalee01-20261124-180903.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3230.300000",
+        "nb_frames": "96909"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.019000",
+        "duration": "3230.272000",
+        "nb_frames": "151419"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 248328,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\amandalee01-20261124-190402.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.015000",
+        "duration": "15763.800000",
+        "nb_frames": "472069"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "15763.798000",
+        "nb_frames": "738644"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [
+      {
+        "track": "video",
+        "start": 1579.448,
+        "duration": 2.034
+      },
+      {
+        "track": "audio",
+        "start": 1579.456,
+        "duration": 2.006
+      },
+      {
+        "track": "video",
+        "start": 2376.948,
+        "duration": 1.634
+      },
+      {
+        "track": "audio",
+        "start": 2377.046,
+        "duration": 0.32
+      },
+      {
+        "track": "audio",
+        "start": 2377.472,
+        "duration": 0.15
+      },
+      {
+        "track": "audio",
+        "start": 2377.835,
+        "duration": 0.597
+      },
+      {
+        "track": "video",
+        "start": 2379.148,
+        "duration": 1.434
+      },
+      {
+        "track": "audio",
+        "start": 2380.566,
+        "duration": 0.192
+      },
+      {
+        "track": "video",
+        "start": 2380.582,
+        "duration": 3.666
+      },
+      {
+        "track": "audio",
+        "start": 2381.014,
+        "duration": 0.149
+      },
+      {
+        "track": "audio",
+        "start": 2381.867,
+        "duration": 0.405
+      },
+      {
+        "track": "audio",
+        "start": 2383.638,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 2383.766,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 2384.299,
+        "duration": 0.235
+      },
+      {
+        "track": "video",
+        "start": 2384.315,
+        "duration": 1.933
+      },
+      {
+        "track": "audio",
+        "start": 4989.27,
+        "duration": 0.128
+      },
+      {
+        "track": "video",
+        "start": 4990.348,
+        "duration": 1.234
+      },
+      {
+        "track": "audio",
+        "start": 6598.272,
+        "duration": 0.192
+      },
+      {
+        "track": "video",
+        "start": 6598.282,
+        "duration": 1.4
+      },
+      {
+        "track": "audio",
+        "start": 7417.6,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 7417.615,
+        "duration": 1.4
+      },
+      {
+        "track": "video",
+        "start": 7599.182,
+        "duration": 1.366
+      },
+      {
+        "track": "video",
+        "start": 11459.582,
+        "duration": 2.2
+      },
+      {
+        "track": "audio",
+        "start": 11459.584,
+        "duration": 0.214
+      },
+      {
+        "track": "video",
+        "start": 11626.882,
+        "duration": 1.4
+      },
+      {
+        "track": "video",
+        "start": 12189.182,
+        "duration": 1.4
+      },
+      {
+        "track": "audio",
+        "start": 12189.184,
+        "duration": 0.192
+      },
+      {
+        "track": "video",
+        "start": 12799.382,
+        "duration": 1.9
+      },
+      {
+        "track": "video",
+        "start": 13233.748,
+        "duration": 1.4
+      },
+      {
+        "track": "video",
+        "start": 14517.915,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 14517.931,
+        "duration": 0.149
+      },
+      {
+        "track": "audio",
+        "start": 14518.23,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 14518.72,
+        "duration": 0.107
+      }
+    ],
+    "packets": 1210713,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\angelacianuro_-20261124-232409.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "5908.800000",
+        "nb_frames": "165406"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.016000",
+        "duration": "5908.800000",
+        "nb_frames": "273721"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [
+      {
+        "track": "video",
+        "start": 243.167,
+        "duration": 1.7
+      },
+      {
+        "track": "audio",
+        "start": 244.325667,
+        "duration": 0.106
+      },
+      {
+        "track": "video",
+        "start": 245.6,
+        "duration": 1.267
+      },
+      {
+        "track": "video",
+        "start": 250.9,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 252.026333,
+        "duration": 0.171333
+      },
+      {
+        "track": "video",
+        "start": 253.267,
+        "duration": 1.6
+      },
+      {
+        "track": "video",
+        "start": 310.9,
+        "duration": 1.534
+      },
+      {
+        "track": "video",
+        "start": 477.267,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 479.418333,
+        "duration": 0.107333
+      },
+      {
+        "track": "video",
+        "start": 499.234,
+        "duration": 1.166
+      },
+      {
+        "track": "audio",
+        "start": 499.343667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 499.707,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 499.899,
+        "duration": 0.127667
+      },
+      {
+        "track": "audio",
+        "start": 500.261,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 500.467,
+        "duration": 1.933
+      },
+      {
+        "track": "audio",
+        "start": 500.624,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 500.816,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 501.178667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 501.371,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 502.288,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 502.394667,
+        "duration": 0.235
+      },
+      {
+        "track": "audio",
+        "start": 503.013,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 503.167,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 503.183667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 503.525333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 503.888,
+        "duration": 0.341667
+      },
+      {
+        "track": "audio",
+        "start": 504.272333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 504.869,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 505.2,
+        "duration": 1.8
+      },
+      {
+        "track": "audio",
+        "start": 505.210667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 505.339,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 505.595,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 505.744333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 506.127667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 506.255667,
+        "duration": 0.192
+      },
+      {
+        "track": "audio",
+        "start": 506.639667,
+        "duration": 0.15
+      },
+      {
+        "track": "video",
+        "start": 507.3,
+        "duration": 1.334
+      },
+      {
+        "track": "audio",
+        "start": 507.429,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 512.058333,
+        "duration": 0.107333
+      },
+      {
+        "track": "video",
+        "start": 512.067,
+        "duration": 1.667
+      },
+      {
+        "track": "video",
+        "start": 665.334,
+        "duration": 2.033
+      },
+      {
+        "track": "audio",
+        "start": 665.360333,
+        "duration": 2.026667
+      },
+      {
+        "track": "video",
+        "start": 791.067,
+        "duration": 1.367
+      },
+      {
+        "track": "video",
+        "start": 792.6,
+        "duration": 1.834
+      },
+      {
+        "track": "audio",
+        "start": 792.72,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 794.277333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 794.534,
+        "duration": 1.9
+      },
+      {
+        "track": "video",
+        "start": 799.867,
+        "duration": 1.1
+      },
+      {
+        "track": "audio",
+        "start": 800.187,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 801.0,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 802.213667,
+        "duration": 0.192
+      },
+      {
+        "track": "video",
+        "start": 811.367,
+        "duration": 3.367
+      },
+      {
+        "track": "audio",
+        "start": 811.387,
+        "duration": 0.127667
+      },
+      {
+        "track": "audio",
+        "start": 811.941333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 812.133,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 812.965667,
+        "duration": 0.192
+      },
+      {
+        "track": "video",
+        "start": 814.967,
+        "duration": 1.767
+      },
+      {
+        "track": "video",
+        "start": 823.4,
+        "duration": 4.2
+      },
+      {
+        "track": "audio",
+        "start": 823.568,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 824.848,
+        "duration": 0.298667
+      },
+      {
+        "track": "audio",
+        "start": 826.917,
+        "duration": 0.234667
+      },
+      {
+        "track": "video",
+        "start": 827.634,
+        "duration": 1.966
+      },
+      {
+        "track": "audio",
+        "start": 827.749,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 849.734,
+        "duration": 1.1
+      },
+      {
+        "track": "video",
+        "start": 860.2,
+        "duration": 1.8
+      },
+      {
+        "track": "video",
+        "start": 880.967,
+        "duration": 1.733
+      },
+      {
+        "track": "audio",
+        "start": 897.829667,
+        "duration": 0.128
+      },
+      {
+        "track": "video",
+        "start": 1166.6,
+        "duration": 1.6
+      },
+      {
+        "track": "video",
+        "start": 1169.167,
+        "duration": 1.033
+      },
+      {
+        "track": "video",
+        "start": 1176.5,
+        "duration": 1.7
+      },
+      {
+        "track": "audio",
+        "start": 1177.658333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 1178.367,
+        "duration": 1.833
+      },
+      {
+        "track": "audio",
+        "start": 1188.751667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 1188.901333,
+        "duration": 0.170333
+      },
+      {
+        "track": "video",
+        "start": 1189.367,
+        "duration": 1.9
+      },
+      {
+        "track": "audio",
+        "start": 1189.499,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 1191.3,
+        "duration": 1.1
+      },
+      {
+        "track": "audio",
+        "start": 1191.333667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 1192.463667,
+        "duration": 0.15
+      },
+      {
+        "track": "video",
+        "start": 1192.467,
+        "duration": 2.233
+      },
+      {
+        "track": "video",
+        "start": 1205.5,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 1205.584,
+        "duration": 0.234667
+      },
+      {
+        "track": "video",
+        "start": 1207.967,
+        "duration": 1.5
+      },
+      {
+        "track": "video",
+        "start": 1244.767,
+        "duration": 3.467
+      },
+      {
+        "track": "audio",
+        "start": 1246.053,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 1246.202333,
+        "duration": 0.107333
+      },
+      {
+        "track": "audio",
+        "start": 1247.119667,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 1248.5,
+        "duration": 1.734
+      },
+      {
+        "track": "audio",
+        "start": 1248.528,
+        "duration": 0.234667
+      },
+      {
+        "track": "audio",
+        "start": 1248.805333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 1256.5,
+        "duration": 1.9
+      },
+      {
+        "track": "audio",
+        "start": 1257.68,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 1258.4,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 1267.534,
+        "duration": 1.433
+      },
+      {
+        "track": "audio",
+        "start": 1267.643,
+        "duration": 0.127667
+      },
+      {
+        "track": "video",
+        "start": 1269.034,
+        "duration": 1.933
+      },
+      {
+        "track": "video",
+        "start": 1271.0,
+        "duration": 1.967
+      },
+      {
+        "track": "video",
+        "start": 1357.1,
+        "duration": 1.5
+      },
+      {
+        "track": "audio",
+        "start": 1370.746667,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 1377.034,
+        "duration": 1.966
+      },
+      {
+        "track": "audio",
+        "start": 1383.589333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 1383.6,
+        "duration": 2.1
+      },
+      {
+        "track": "video",
+        "start": 1385.867,
+        "duration": 1.833
+      },
+      {
+        "track": "video",
+        "start": 1387.734,
+        "duration": 1.966
+      },
+      {
+        "track": "video",
+        "start": 1480.067,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 1482.067,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 1484.261667,
+        "duration": 0.128
+      },
+      {
+        "track": "video",
+        "start": 1484.267,
+        "duration": 1.8
+      },
+      {
+        "track": "video",
+        "start": 1578.167,
+        "duration": 3.067
+      },
+      {
+        "track": "audio",
+        "start": 1579.28,
+        "duration": 0.191667
+      },
+      {
+        "track": "audio",
+        "start": 1579.706333,
+        "duration": 0.128333
+      },
+      {
+        "track": "video",
+        "start": 1581.267,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 1583.439667,
+        "duration": 0.278
+      },
+      {
+        "track": "video",
+        "start": 1589.3,
+        "duration": 1.334
+      },
+      {
+        "track": "audio",
+        "start": 1589.968333,
+        "duration": 0.191333
+      },
+      {
+        "track": "video",
+        "start": 1590.634,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 1592.634,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 1592.784333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 1593.317,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 1593.701667,
+        "duration": 0.149
+      },
+      {
+        "track": "audio",
+        "start": 1593.872,
+        "duration": 0.127667
+      },
+      {
+        "track": "audio",
+        "start": 1594.427,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 1600.367,
+        "duration": 1.867
+      },
+      {
+        "track": "video",
+        "start": 1627.767,
+        "duration": 1.933
+      },
+      {
+        "track": "video",
+        "start": 1630.134,
+        "duration": 4.7
+      },
+      {
+        "track": "audio",
+        "start": 1630.842333,
+        "duration": 0.128333
+      },
+      {
+        "track": "audio",
+        "start": 1631.184,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 1631.376,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 1631.589333,
+        "duration": 0.128333
+      },
+      {
+        "track": "audio",
+        "start": 1631.739,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 1632.826667,
+        "duration": 0.213
+      },
+      {
+        "track": "video",
+        "start": 1639.167,
+        "duration": 1.667
+      },
+      {
+        "track": "audio",
+        "start": 1639.675,
+        "duration": 0.148667
+      },
+      {
+        "track": "video",
+        "start": 1648.1,
+        "duration": 1.534
+      },
+      {
+        "track": "audio",
+        "start": 1648.101,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 1877.285,
+        "duration": 0.128667
+      },
+      {
+        "track": "video",
+        "start": 1879.2,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 1879.610333,
+        "duration": 0.171333
+      },
+      {
+        "track": "audio",
+        "start": 1946.320333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 1946.334,
+        "duration": 1.7
+      },
+      {
+        "track": "video",
+        "start": 1961.2,
+        "duration": 1.934
+      },
+      {
+        "track": "video",
+        "start": 1969.434,
+        "duration": 1.7
+      },
+      {
+        "track": "video",
+        "start": 2154.567,
+        "duration": 1.633
+      },
+      {
+        "track": "audio",
+        "start": 2550.522333,
+        "duration": 0.320333
+      },
+      {
+        "track": "video",
+        "start": 2550.534,
+        "duration": 1.4
+      },
+      {
+        "track": "audio",
+        "start": 2551.781,
+        "duration": 0.149667
+      },
+      {
+        "track": "video",
+        "start": 2551.967,
+        "duration": 3.5
+      },
+      {
+        "track": "audio",
+        "start": 2553.466333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 2553.957333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 2554.405333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 2555.109667,
+        "duration": 0.298
+      },
+      {
+        "track": "video",
+        "start": 2555.534,
+        "duration": 1.933
+      },
+      {
+        "track": "audio",
+        "start": 2561.915,
+        "duration": 0.148667
+      },
+      {
+        "track": "video",
+        "start": 2562.2,
+        "duration": 2.234
+      },
+      {
+        "track": "audio",
+        "start": 2562.533,
+        "duration": 0.192667
+      },
+      {
+        "track": "video",
+        "start": 2564.534,
+        "duration": 1.9
+      },
+      {
+        "track": "video",
+        "start": 2576.867,
+        "duration": 1.467
+      },
+      {
+        "track": "audio",
+        "start": 2576.869,
+        "duration": 0.149667
+      },
+      {
+        "track": "video",
+        "start": 2578.367,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 2578.384333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 2580.334,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 2580.795,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 2581.605,
+        "duration": 0.192667
+      },
+      {
+        "track": "video",
+        "start": 2582.367,
+        "duration": 1.967
+      },
+      {
+        "track": "video",
+        "start": 2710.4,
+        "duration": 1.734
+      },
+      {
+        "track": "audio",
+        "start": 2897.317667,
+        "duration": 0.213
+      },
+      {
+        "track": "video",
+        "start": 2897.334,
+        "duration": 1.4
+      },
+      {
+        "track": "video",
+        "start": 2899.134,
+        "duration": 2.833
+      },
+      {
+        "track": "audio",
+        "start": 2900.815667,
+        "duration": 0.235
+      },
+      {
+        "track": "video",
+        "start": 2906.7,
+        "duration": 1.4
+      },
+      {
+        "track": "audio",
+        "start": 2906.768333,
+        "duration": 0.127333
+      },
+      {
+        "track": "video",
+        "start": 3070.334,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 3231.2,
+        "duration": 1.667
+      },
+      {
+        "track": "audio",
+        "start": 3232.037333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 3233.1,
+        "duration": 1.367
+      },
+      {
+        "track": "video",
+        "start": 3240.767,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 3824.4,
+        "duration": 5.834
+      },
+      {
+        "track": "audio",
+        "start": 3824.720333,
+        "duration": 0.127333
+      },
+      {
+        "track": "audio",
+        "start": 3824.869,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 3825.253,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 3825.914667,
+        "duration": 0.363
+      },
+      {
+        "track": "audio",
+        "start": 3826.725,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 3827.216,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 3830.434,
+        "duration": 1.8
+      },
+      {
+        "track": "audio",
+        "start": 3830.437,
+        "duration": 0.128667
+      },
+      {
+        "track": "video",
+        "start": 3847.934,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 3847.951667,
+        "duration": 0.15
+      },
+      {
+        "track": "video",
+        "start": 3849.934,
+        "duration": 1.266
+      },
+      {
+        "track": "audio",
+        "start": 3850.021333,
+        "duration": 0.128333
+      },
+      {
+        "track": "video",
+        "start": 3851.2,
+        "duration": 1.934
+      },
+      {
+        "track": "audio",
+        "start": 3852.283,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 3852.411,
+        "duration": 0.148667
+      },
+      {
+        "track": "video",
+        "start": 3943.034,
+        "duration": 1.8
+      },
+      {
+        "track": "video",
+        "start": 3946.0,
+        "duration": 1.634
+      },
+      {
+        "track": "audio",
+        "start": 3946.703667,
+        "duration": 0.214
+      },
+      {
+        "track": "video",
+        "start": 3952.267,
+        "duration": 1.933
+      },
+      {
+        "track": "video",
+        "start": 3980.2,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 3981.263667,
+        "duration": 0.15
+      },
+      {
+        "track": "video",
+        "start": 3982.834,
+        "duration": 1.366
+      },
+      {
+        "track": "audio",
+        "start": 4008.123,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4008.315,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 4008.8,
+        "duration": 3.9
+      },
+      {
+        "track": "audio",
+        "start": 4008.805,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 4010.319667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 4011.792333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 4012.112,
+        "duration": 0.447667
+      },
+      {
+        "track": "video",
+        "start": 4012.7,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 4012.709667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 4012.901,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4013.648,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4014.011,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 4014.7,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 4024.8,
+        "duration": 1.834
+      },
+      {
+        "track": "audio",
+        "start": 4025.573333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 4027.0,
+        "duration": 1.634
+      },
+      {
+        "track": "audio",
+        "start": 4028.623667,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 4028.634,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 4028.965333,
+        "duration": 0.320333
+      },
+      {
+        "track": "video",
+        "start": 4358.4,
+        "duration": 1.234
+      },
+      {
+        "track": "video",
+        "start": 4376.467,
+        "duration": 1.4
+      },
+      {
+        "track": "video",
+        "start": 4378.2,
+        "duration": 1.667
+      },
+      {
+        "track": "audio",
+        "start": 4379.579,
+        "duration": 0.148667
+      },
+      {
+        "track": "video",
+        "start": 4380.234,
+        "duration": 1.033
+      },
+      {
+        "track": "video",
+        "start": 4391.667,
+        "duration": 1.933
+      },
+      {
+        "track": "audio",
+        "start": 4393.125667,
+        "duration": 0.17
+      },
+      {
+        "track": "video",
+        "start": 4393.734,
+        "duration": 1.866
+      },
+      {
+        "track": "video",
+        "start": 4473.034,
+        "duration": 1.3
+      },
+      {
+        "track": "video",
+        "start": 4474.7,
+        "duration": 1.634
+      },
+      {
+        "track": "video",
+        "start": 4476.434,
+        "duration": 1.9
+      },
+      {
+        "track": "video",
+        "start": 4489.334,
+        "duration": 1.833
+      },
+      {
+        "track": "video",
+        "start": 4491.7,
+        "duration": 1.834
+      },
+      {
+        "track": "audio",
+        "start": 4491.728,
+        "duration": 0.127667
+      },
+      {
+        "track": "video",
+        "start": 4498.8,
+        "duration": 1.234
+      },
+      {
+        "track": "audio",
+        "start": 4520.400333,
+        "duration": 0.127333
+      },
+      {
+        "track": "video",
+        "start": 4521.4,
+        "duration": 1.534
+      },
+      {
+        "track": "video",
+        "start": 4534.634,
+        "duration": 1.833
+      },
+      {
+        "track": "audio",
+        "start": 4535.759667,
+        "duration": 0.256
+      },
+      {
+        "track": "video",
+        "start": 4536.6,
+        "duration": 1.867
+      },
+      {
+        "track": "audio",
+        "start": 4536.954333,
+        "duration": 0.107333
+      },
+      {
+        "track": "audio",
+        "start": 4537.509,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4538.064,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4538.448,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 4538.467,
+        "duration": 2.667
+      },
+      {
+        "track": "audio",
+        "start": 4538.64,
+        "duration": 0.127667
+      },
+      {
+        "track": "audio",
+        "start": 4538.810333,
+        "duration": 0.107333
+      },
+      {
+        "track": "audio",
+        "start": 4539.173,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4539.343667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 4539.749333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 4539.877,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 4540.091,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4540.389,
+        "duration": 0.341667
+      },
+      {
+        "track": "video",
+        "start": 4544.634,
+        "duration": 1.833
+      },
+      {
+        "track": "video",
+        "start": 4631.2,
+        "duration": 1.067
+      },
+      {
+        "track": "audio",
+        "start": 4714.490667,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 4715.234,
+        "duration": 1.766
+      },
+      {
+        "track": "video",
+        "start": 4723.6,
+        "duration": 1.4
+      },
+      {
+        "track": "audio",
+        "start": 4723.599667,
+        "duration": 0.171
+      },
+      {
+        "track": "audio",
+        "start": 4726.224,
+        "duration": 0.191667
+      },
+      {
+        "track": "video",
+        "start": 4727.067,
+        "duration": 1.933
+      },
+      {
+        "track": "video",
+        "start": 4733.067,
+        "duration": 1.3
+      },
+      {
+        "track": "audio",
+        "start": 4734.032,
+        "duration": 0.213667
+      },
+      {
+        "track": "video",
+        "start": 4734.5,
+        "duration": 1.867
+      },
+      {
+        "track": "video",
+        "start": 4736.367,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 4736.506667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 4736.699,
+        "duration": 0.127667
+      },
+      {
+        "track": "video",
+        "start": 4745.467,
+        "duration": 1.533
+      },
+      {
+        "track": "video",
+        "start": 4752.9,
+        "duration": 1.934
+      },
+      {
+        "track": "video",
+        "start": 4755.3,
+        "duration": 1.167
+      },
+      {
+        "track": "video",
+        "start": 4756.7,
+        "duration": 1.767
+      },
+      {
+        "track": "audio",
+        "start": 4756.709333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 4766.734,
+        "duration": 1.266
+      },
+      {
+        "track": "audio",
+        "start": 4767.120333,
+        "duration": 0.127333
+      },
+      {
+        "track": "video",
+        "start": 4769.2,
+        "duration": 1.8
+      },
+      {
+        "track": "audio",
+        "start": 4769.893,
+        "duration": 0.149667
+      },
+      {
+        "track": "video",
+        "start": 4784.9,
+        "duration": 1.967
+      },
+      {
+        "track": "video",
+        "start": 4786.967,
+        "duration": 1.367
+      },
+      {
+        "track": "audio",
+        "start": 4787.024,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 4788.767,
+        "duration": 1.233
+      },
+      {
+        "track": "audio",
+        "start": 4789.029667,
+        "duration": 0.106
+      },
+      {
+        "track": "video",
+        "start": 4802.767,
+        "duration": 1.167
+      },
+      {
+        "track": "audio",
+        "start": 4803.237667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 4803.429,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4803.792333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 4803.967,
+        "duration": 6.567
+      },
+      {
+        "track": "audio",
+        "start": 4803.984333,
+        "duration": 0.127333
+      },
+      {
+        "track": "audio",
+        "start": 4804.389667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 4804.879667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 4805.093,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 4805.477333,
+        "duration": 0.128333
+      },
+      {
+        "track": "audio",
+        "start": 4805.861,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4806.181333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 4807.141,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4807.333,
+        "duration": 0.234667
+      },
+      {
+        "track": "audio",
+        "start": 4807.674667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 4807.845333,
+        "duration": 0.128333
+      },
+      {
+        "track": "audio",
+        "start": 4808.165667,
+        "duration": 0.149
+      },
+      {
+        "track": "audio",
+        "start": 4808.336,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 4808.528,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 4808.720333,
+        "duration": 0.170333
+      },
+      {
+        "track": "audio",
+        "start": 4809.104333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 4809.339,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4809.467,
+        "duration": 0.148667
+      },
+      {
+        "track": "audio",
+        "start": 4809.829,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 4810.021667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 4810.213667,
+        "duration": 0.149
+      },
+      {
+        "track": "audio",
+        "start": 4810.448,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4810.554667,
+        "duration": 0.128
+      },
+      {
+        "track": "video",
+        "start": 4810.567,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 4817.018667,
+        "duration": 0.128
+      },
+      {
+        "track": "video",
+        "start": 4817.034,
+        "duration": 7.366
+      },
+      {
+        "track": "audio",
+        "start": 4817.360333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 4818.149,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4818.875,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4819.984,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4820.176,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4821.243,
+        "duration": 0.127667
+      },
+      {
+        "track": "audio",
+        "start": 4821.392,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4821.84,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4822.096,
+        "duration": 0.213667
+      },
+      {
+        "track": "audio",
+        "start": 4822.331,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4822.928,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 4832.3,
+        "duration": 1.567
+      },
+      {
+        "track": "audio",
+        "start": 4832.507,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4832.699,
+        "duration": 0.276667
+      },
+      {
+        "track": "audio",
+        "start": 4833.915,
+        "duration": 0.127667
+      },
+      {
+        "track": "video",
+        "start": 4833.934,
+        "duration": 5.133
+      },
+      {
+        "track": "audio",
+        "start": 4834.277,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4834.469,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4834.832333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 4835.045667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 4835.727667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 4835.941333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 4836.475,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4836.624333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 4837.2,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 4837.797333,
+        "duration": 0.128333
+      },
+      {
+        "track": "audio",
+        "start": 4838.266333,
+        "duration": 0.384333
+      },
+      {
+        "track": "audio",
+        "start": 4838.672,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 4839.067,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 4845.519667,
+        "duration": 0.15
+      },
+      {
+        "track": "video",
+        "start": 4845.534,
+        "duration": 4.133
+      },
+      {
+        "track": "audio",
+        "start": 4846.075,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4846.224333,
+        "duration": 0.127333
+      },
+      {
+        "track": "audio",
+        "start": 4846.629333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 4846.992,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4847.333,
+        "duration": 0.128667
+      },
+      {
+        "track": "audio",
+        "start": 4847.887667,
+        "duration": 0.128
+      },
+      {
+        "track": "audio",
+        "start": 4848.037,
+        "duration": 0.192667
+      },
+      {
+        "track": "audio",
+        "start": 4848.827,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 4849.723,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 4849.734,
+        "duration": 1.233
+      },
+      {
+        "track": "audio",
+        "start": 4928.549333,
+        "duration": 0.128333
+      },
+      {
+        "track": "video",
+        "start": 4928.567,
+        "duration": 1.533
+      },
+      {
+        "track": "video",
+        "start": 4955.7,
+        "duration": 2.967
+      },
+      {
+        "track": "audio",
+        "start": 4956.602667,
+        "duration": 0.149
+      },
+      {
+        "track": "video",
+        "start": 4959.3,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 5109.834,
+        "duration": 1.6
+      },
+      {
+        "track": "video",
+        "start": 5120.967,
+        "duration": 1.033
+      },
+      {
+        "track": "audio",
+        "start": 5122.362667,
+        "duration": 0.149
+      },
+      {
+        "track": "video",
+        "start": 5122.967,
+        "duration": 1.267
+      },
+      {
+        "track": "audio",
+        "start": 5124.218667,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 5124.234,
+        "duration": 1.633
+      },
+      {
+        "track": "audio",
+        "start": 5124.581667,
+        "duration": 0.106
+      },
+      {
+        "track": "video",
+        "start": 5174.534,
+        "duration": 1.833
+      },
+      {
+        "track": "audio",
+        "start": 5174.544333,
+        "duration": 0.213333
+      },
+      {
+        "track": "video",
+        "start": 5186.6,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 5188.7,
+        "duration": 1.9
+      },
+      {
+        "track": "video",
+        "start": 5190.834,
+        "duration": 1.766
+      },
+      {
+        "track": "video",
+        "start": 5213.167,
+        "duration": 3.4
+      },
+      {
+        "track": "audio",
+        "start": 5213.455667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 5214.139,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 5214.373667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 5214.522333,
+        "duration": 0.171333
+      },
+      {
+        "track": "audio",
+        "start": 5214.885667,
+        "duration": 0.17
+      },
+      {
+        "track": "audio",
+        "start": 5215.184333,
+        "duration": 0.234333
+      },
+      {
+        "track": "audio",
+        "start": 5215.504,
+        "duration": 0.661667
+      },
+      {
+        "track": "audio",
+        "start": 5216.187,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 5216.421667,
+        "duration": 0.106
+      },
+      {
+        "track": "video",
+        "start": 5216.6,
+        "duration": 3.7
+      },
+      {
+        "track": "audio",
+        "start": 5216.613,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5216.741,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 5216.975667,
+        "duration": 0.107
+      },
+      {
+        "track": "audio",
+        "start": 5217.488333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 5217.893667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 5218.192,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 5218.576,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 5218.811,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5219.130333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 5219.536,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5219.728,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5219.877333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 5220.3,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 5220.645667,
+        "duration": 0.106
+      },
+      {
+        "track": "audio",
+        "start": 5220.859,
+        "duration": 0.255667
+      },
+      {
+        "track": "audio",
+        "start": 5221.2,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5221.882333,
+        "duration": 0.149333
+      },
+      {
+        "track": "video",
+        "start": 5222.3,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 5222.48,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 5237.167,
+        "duration": 3.633
+      },
+      {
+        "track": "audio",
+        "start": 5238.736,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 5241.2,
+        "duration": 1.6
+      },
+      {
+        "track": "video",
+        "start": 5248.267,
+        "duration": 1.933
+      },
+      {
+        "track": "audio",
+        "start": 5248.784,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5248.976,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5249.488,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 5249.723,
+        "duration": 0.234667
+      },
+      {
+        "track": "audio",
+        "start": 5250.085,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5250.597333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 5251.234,
+        "duration": 1.933
+      },
+      {
+        "track": "audio",
+        "start": 5251.387,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5252.069,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5252.496,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5252.858667,
+        "duration": 0.107
+      },
+      {
+        "track": "video",
+        "start": 5253.2,
+        "duration": 2.7
+      },
+      {
+        "track": "audio",
+        "start": 5254.331,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 5263.734,
+        "duration": 1.266
+      },
+      {
+        "track": "video",
+        "start": 5265.667,
+        "duration": 1.333
+      },
+      {
+        "track": "video",
+        "start": 5267.034,
+        "duration": 1.966
+      },
+      {
+        "track": "video",
+        "start": 5276.034,
+        "duration": 1.966
+      },
+      {
+        "track": "video",
+        "start": 5278.8,
+        "duration": 1.767
+      },
+      {
+        "track": "video",
+        "start": 5286.6,
+        "duration": 3.667
+      },
+      {
+        "track": "audio",
+        "start": 5286.970333,
+        "duration": 0.128333
+      },
+      {
+        "track": "audio",
+        "start": 5287.440333,
+        "duration": 0.127333
+      },
+      {
+        "track": "audio",
+        "start": 5287.589,
+        "duration": 0.170667
+      },
+      {
+        "track": "audio",
+        "start": 5287.802333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 5288.037,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5288.229,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 5288.719667,
+        "duration": 0.15
+      },
+      {
+        "track": "audio",
+        "start": 5288.997333,
+        "duration": 0.149333
+      },
+      {
+        "track": "audio",
+        "start": 5289.445,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 5289.829333,
+        "duration": 0.128333
+      },
+      {
+        "track": "video",
+        "start": 5290.267,
+        "duration": 4.0
+      },
+      {
+        "track": "audio",
+        "start": 5290.384333,
+        "duration": 0.511333
+      },
+      {
+        "track": "audio",
+        "start": 5291.323,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5292.539,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5293.605,
+        "duration": 0.213667
+      },
+      {
+        "track": "video",
+        "start": 5294.3,
+        "duration": 1.967
+      },
+      {
+        "track": "video",
+        "start": 5462.267,
+        "duration": 1.9
+      },
+      {
+        "track": "video",
+        "start": 5741.267,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 5760.827,
+        "duration": 0.127667
+      },
+      {
+        "track": "video",
+        "start": 5770.034,
+        "duration": 1.866
+      },
+      {
+        "track": "video",
+        "start": 5772.367,
+        "duration": 1.533
+      },
+      {
+        "track": "audio",
+        "start": 5772.389333,
+        "duration": 0.106333
+      },
+      {
+        "track": "audio",
+        "start": 5781.882333,
+        "duration": 0.171333
+      },
+      {
+        "track": "video",
+        "start": 5781.9,
+        "duration": 1.4
+      },
+      {
+        "track": "audio",
+        "start": 5794.256333,
+        "duration": 0.106333
+      },
+      {
+        "track": "video",
+        "start": 5794.667,
+        "duration": 1.967
+      },
+      {
+        "track": "audio",
+        "start": 5795.301,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 5796.7,
+        "duration": 1.934
+      },
+      {
+        "track": "audio",
+        "start": 5798.331,
+        "duration": 0.106667
+      },
+      {
+        "track": "video",
+        "start": 5798.634,
+        "duration": 1.033
+      },
+      {
+        "track": "audio",
+        "start": 5799.184,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 5799.667,
+        "duration": 1.633
+      },
+      {
+        "track": "video",
+        "start": 5805.367,
+        "duration": 3.767
+      },
+      {
+        "track": "audio",
+        "start": 5806.181,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5806.373,
+        "duration": 0.149667
+      },
+      {
+        "track": "audio",
+        "start": 5806.736,
+        "duration": 0.533667
+      },
+      {
+        "track": "video",
+        "start": 5809.134,
+        "duration": 2.0
+      },
+      {
+        "track": "audio",
+        "start": 5809.189,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5809.381,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5809.679667,
+        "duration": 0.15
+      },
+      {
+        "track": "audio",
+        "start": 5810.597,
+        "duration": 0.106667
+      },
+      {
+        "track": "audio",
+        "start": 5811.323,
+        "duration": 0.170667
+      },
+      {
+        "track": "video",
+        "start": 5811.734,
+        "duration": 2.0
+      },
+      {
+        "track": "video",
+        "start": 5850.334,
+        "duration": 1.8
+      },
+      {
+        "track": "audio",
+        "start": 5850.959667,
+        "duration": 0.15
+      },
+      {
+        "track": "video",
+        "start": 5852.434,
+        "duration": 1.4
+      },
+      {
+        "track": "video",
+        "start": 5858.867,
+        "duration": 1.333
+      },
+      {
+        "track": "video",
+        "start": 5860.234,
+        "duration": 1.966
+      },
+      {
+        "track": "audio",
+        "start": 5860.239667,
+        "duration": 0.15
+      }
+    ],
+    "packets": 439127,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-183642.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.014000",
+        "duration": "674.433000",
+        "nb_frames": "20233"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "674.432000",
+        "nb_frames": "31614"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 51847,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-185809.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "442.000000",
+        "nb_frames": "13260"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.016000",
+        "duration": "441.984000",
+        "nb_frames": "20718"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 33978,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-192147.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "507.100000",
+        "nb_frames": "15213"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.007000",
+        "duration": "507.093000",
+        "nb_frames": "23770"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 38983,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-194935.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3696.734000",
+        "nb_frames": "110902"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.016000",
+        "duration": "3696.704000",
+        "nb_frames": "173283"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 284185,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-210705.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.001000",
+        "duration": "1768.300000",
+        "nb_frames": "53049"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "1768.299000",
+        "nb_frames": "82889"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 135938,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-215215.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "614.066000",
+        "nb_frames": "18422"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.021000",
+        "duration": "614.037000",
+        "nb_frames": "28783"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 47205,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-221929.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "1517.934000",
+        "nb_frames": "45538"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.004000",
+        "duration": "1517.910000",
+        "nb_frames": "71152"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 116690,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261123-225415.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3470.333000",
+        "nb_frames": "104110"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.002000",
+        "duration": "3470.315000",
+        "nb_frames": "162671"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 266781,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-003306.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "1145.634000",
+        "nb_frames": "34369"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.006000",
+        "duration": "1145.621000",
+        "nb_frames": "53701"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 88070,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-005225.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.003000",
+        "duration": "989.067000",
+        "nb_frames": "29672"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "989.056000",
+        "nb_frames": "46362"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 76034,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-011818.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "559.167000",
+        "nb_frames": "16775"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.007000",
+        "duration": "559.147000",
+        "nb_frames": "26210"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 42985,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-014822.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.019000",
+        "duration": "1452.500000",
+        "nb_frames": "43575"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "1452.501000",
+        "nb_frames": "68086"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 111661,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-025051.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.012000",
+        "duration": "3858.600000",
+        "nb_frames": "115758"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "3858.602000",
+        "nb_frames": "180872"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 296630,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-211428.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "5800.000000",
+        "nb_frames": "174000"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.015000",
+        "duration": "5800.000000",
+        "nb_frames": "271875"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 445875,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261124-225219.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "4892.000000",
+        "nb_frames": "146760"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.004000",
+        "duration": "4892.010667",
+        "nb_frames": "229313"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 376073,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261125-001410.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "992.000000",
+        "nb_frames": "29760"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.020000",
+        "duration": "992.000000",
+        "nb_frames": "46500"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 76260,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261125-020134.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "610.000000",
+        "nb_frames": "18300"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.015000",
+        "duration": "610.005333",
+        "nb_frames": "28594"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 46894,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261125-030229.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "1690.000000",
+        "nb_frames": "50640"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.015000",
+        "duration": "1690.005333",
+        "nb_frames": "79125"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [
+      {
+        "track": "video",
+        "start": 341.966,
+        "duration": 2.034
+      },
+      {
+        "track": "audio",
+        "start": 341.988333,
+        "duration": 2.026667
+      }
+    ],
+    "packets": 129765,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\BellaRush-20261125-033550.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "1652.000000",
+        "nb_frames": "49560"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.015000",
+        "duration": "1651.989333",
+        "nb_frames": "77437"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 126997,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\CarolRivera-20261123-183702.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.011000",
+        "duration": "9372.000000",
+        "nb_frames": "281160"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "9372.011000",
+        "nb_frames": "439313"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 720473,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\CarolRivera-20261124-164307.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.011000",
+        "duration": "8394.000000",
+        "nb_frames": "251820"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "8394.005000",
+        "nb_frames": "393469"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 645289,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\marian_pinzon-20261123-183733.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.011000",
+        "duration": "1372.000000",
+        "nb_frames": "41160"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "1372.011000",
+        "nb_frames": "64313"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 105473,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\marian_pinzon-20261124-134938.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "11464.000000",
+        "nb_frames": "343920"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.016000",
+        "duration": "11463.978000",
+        "nb_frames": "537374"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 881294,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\marian_pinzon-20261124-172216.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "1390.000000",
+        "nb_frames": "41700"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.000000",
+        "duration": "1389.994000",
+        "nb_frames": "65156"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 106856,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\marian_pinzon-20261124-182802.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "1966.000000",
+        "nb_frames": "58980"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.021000",
+        "duration": "1965.973000",
+        "nb_frames": "92155"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 151135,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Reychellle-20261124-233815.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3836.000000",
+        "nb_frames": "115080"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.010000",
+        "duration": "3835.968000",
+        "nb_frames": "179811"
+      }
+    ],
+    "invalid_nal": [],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 294891,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 0,
+    "ffprobe_errors_tail": []
+  },
+  {
+    "file": "C:\\Users\\angel\\Videos\\2\\Reychellle-20261125-005655.mp4",
+    "streams": [
+      {
+        "index": 0,
+        "codec_type": "video",
+        "codec_name": "h264",
+        "time_base": "1/90000",
+        "start_time": "0.000000",
+        "duration": "3648.000000",
+        "nb_frames": "109440"
+      },
+      {
+        "index": 1,
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "time_base": "1/48000",
+        "start_time": "0.016000",
+        "duration": "3647.978000",
+        "nb_frames": "170999"
+      }
+    ],
+    "invalid_nal": [
+      {
+        "pts": 2119.8,
+        "dts": 2119.8,
+        "pos": 1756164104,
+        "size": 44181,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 2119.833,
+        "dts": 2119.833,
+        "pos": 1756208993,
+        "size": 14528,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 2119.866,
+        "dts": 2119.866,
+        "pos": 1756223856,
+        "size": 29197,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 2119.9,
+        "dts": 2119.9,
+        "pos": 1756253921,
+        "size": 6074,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 2119.933,
+        "dts": 2119.933,
+        "pos": 1756260687,
+        "size": 29230,
+        "reason": "invalid NAL unit size"
+      },
+      {
+        "pts": 2119.966,
+        "dts": 2119.966,
+        "pos": 1756290226,
+        "size": 23357,
+        "reason": "invalid NAL unit size"
+      }
+    ],
+    "gaps": [],
+    "overlaps": [],
+    "long_samples": [],
+    "packets": 280439,
+    "ffprobe_exit": 0,
+    "ffprobe_error_lines": 12,
+    "ffprobe_errors_tail": [
+      "[h264 @ 000001540273eb40] Invalid NAL unit size (160005872 > 44177).",
+      "[h264 @ 000001540273eb40] missing picture in access unit with size 44181",
+      "[h264 @ 000001540273eb40] Invalid NAL unit size (-873038170 > 14524).",
+      "[h264 @ 000001540273eb40] missing picture in access unit with size 14528",
+      "[h264 @ 000001540273eb40] Invalid NAL unit size (389674429 > 29193).",
+      "[h264 @ 000001540273eb40] missing picture in access unit with size 29197",
+      "[h264 @ 000001540273eb40] Invalid NAL unit size (-1248831345 > 6070).",
+      "[h264 @ 000001540273eb40] missing picture in access unit with size 6074",
+      "[h264 @ 000001540273eb40] Invalid NAL unit size (-1661744282 > 29226).",
+      "[h264 @ 000001540273eb40] missing picture in access unit with size 29230",
+      "[h264 @ 000001540273eb40] Invalid NAL unit size (-145939842 > 23353).",
+      "[h264 @ 000001540273eb40] missing picture in access unit with size 23357"
+    ]
+  }
+]
