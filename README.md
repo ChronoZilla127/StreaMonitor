@@ -11,8 +11,8 @@ Inspired by [Recordurbate](https://github.com/oliverjrose99/Recordurbate)
 | Cams.com*      | `CC`         |                             |                        | Currently only 360p   |
 | CamSoda*       | `CS`         |                             |                        | Yes                   |
 | Chaturbate    | `CB`         |                             |                        | Yes                   |
-| DreamCam      | `DC`         |                             |                        | No                    |
-| DreamCam VR   | `DCVR`       |                             | for VR videos          | No                    |
+| DreamCam*      | `DC`         |                             |                        | No                    |
+| DreamCam VR*   | `DCVR`       |                             | for VR videos          | No                    |
 | FanslyLive    | `FL`         |                             |                        | Yes                   |
 | Flirt4Free    | `F4F`        |                             |                        | Yes                   |
 | MyFreeCams    | `MFC`        |                             |                        | Yes                   |
