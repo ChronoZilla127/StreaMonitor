@@ -1,0 +1,434 @@
+[
+  {
+    "path": "D:\\Pruebas\\downloads\\-camila-coopper-_ [DCVR]\\-camila-coopper-_-20261129-215124_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 5760,
+          "height": 2880,
+          "duration": "5292.140000",
+          "nb_read_packets": "264540"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "5292.288000",
+          "nb_read_packets": "248076"
+        }
+      ],
+      "format": {
+        "duration": "5292.288000",
+        "size": "4127446258"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 2646.144,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 5287.288,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\amandalee01 [DCVR]\\amandalee01-20261129-214831_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 5760,
+          "height": 2880,
+          "duration": "7839.920000",
+          "nb_read_packets": "391748"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "7839.787000",
+          "nb_read_packets": "367384"
+        }
+      ],
+      "format": {
+        "duration": "7839.971000",
+        "size": "6125680255"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 3919.9855,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 7834.971,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\Emma-kell [DCVR]\\Emma-kell-20261129-214845_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 5760,
+          "height": 2880,
+          "duration": "13991.000000",
+          "nb_read_packets": "698761"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "13991.040000",
+          "nb_read_packets": "655830"
+        }
+      ],
+      "format": {
+        "duration": "13991.040000",
+        "size": "18008762221"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 6995.52,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 13986.04,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\Emma-kell [DCVR]\\Emma-kell-20261130-015358_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 5760,
+          "height": 2880,
+          "duration": "12935.380000",
+          "nb_read_packets": "645881"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "12935.424000",
+          "nb_read_packets": "606348"
+        }
+      ],
+      "format": {
+        "duration": "12935.476000",
+        "size": "16658806311"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 6467.738,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 12930.476,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\jennplay777 [DCVR]\\jennplay777-20261129-215146_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 5760,
+          "height": 2880,
+          "duration": "2334.680000",
+          "nb_read_packets": "116730"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "2334.720000",
+          "nb_read_packets": "109440"
+        }
+      ],
+      "format": {
+        "duration": "2334.720000",
+        "size": "3021821184"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 1167.36,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 2329.72,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\julietha_taylor [DCVR]\\julietha_taylor-20261129-214948_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 4096,
+          "height": 2048,
+          "duration": "12694.760000",
+          "nb_read_packets": "634680"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "12694.848000",
+          "nb_read_packets": "595071"
+        }
+      ],
+      "format": {
+        "duration": "12694.924000",
+        "size": "13141619650"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 6347.462,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 12689.924,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\julietha_taylor [DCVR]\\julietha_taylor-20261130-012233_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 4096,
+          "height": 2048,
+          "duration": "611.000000",
+          "nb_read_packets": "30548"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "611.199000",
+          "nb_read_packets": "28650"
+        }
+      ],
+      "format": {
+        "duration": "611.199000",
+        "size": "632914983"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 305.5995,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 606.199,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\julietha_taylor [DCVR]\\julietha_taylor-20261130-013311_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 4096,
+          "height": 2048,
+          "duration": "5912.460000",
+          "nb_read_packets": "295596"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "5912.448000",
+          "nb_read_packets": "277146"
+        }
+      ],
+      "format": {
+        "duration": "5912.530000",
+        "size": "6126722524"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 2956.265,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 5907.53,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  },
+  {
+    "path": "D:\\Pruebas\\downloads\\Sofy-Squirt [DCVR]\\Sofy-Squirt-20261129-214802_LR_F135.mp4",
+    "probe_exit": 0,
+    "probe_errors": "",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 5760,
+          "height": 2880,
+          "duration": "13822.480000",
+          "nb_read_packets": "691040"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "13822.464000",
+          "nb_read_packets": "647928"
+        }
+      ],
+      "format": {
+        "duration": "13822.528000",
+        "size": "12635445401"
+      }
+    },
+    "samples": [
+      {
+        "position": 0,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 6911.264,
+        "exit": 0,
+        "errors": ""
+      },
+      {
+        "position": 13817.528,
+        "exit": 0,
+        "errors": ""
+      }
+    ]
+  }
+]
