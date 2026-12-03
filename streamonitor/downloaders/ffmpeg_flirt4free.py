@@ -1,8 +1,10 @@
 import errno
 import os
+import re
 import subprocess
 import sys
 from threading import Thread
+from time import monotonic
 
 import requests.cookies
 
@@ -14,6 +16,15 @@ from streamonitor.enums import Status
 def _ffmpeg_input_has_no_video(details):
     details = details.lower()
     return 'stream map' in details and '0:v:0' in details and 'matches no streams' in details
+
+
+def _playlist_failure_status(details):
+    # An HLS reload failure can still produce a finalized MP4 and exit code 0.
+    # Segment errors alone do not mean that the playlist needs a new key.
+    if 'failed to reload playlist' not in details.lower():
+        return None
+    statuses = re.findall(r'(?:HTTP error|Server returned)\s+(401|404)\b', details, re.I)
+    return int(statuses[-1]) if statuses else None
 
 
 def getVideoFfmpegFlirt4Free(self, url, filename):
@@ -88,6 +99,8 @@ def getVideoFfmpegFlirt4Free(self, url, filename):
                 startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
             process = subprocess.Popen(
                 args=cmd, stdin=subprocess.PIPE, stderr=stderr, stdout=subprocess.DEVNULL, startupinfo=startupinfo)
+            started_at = monotonic()
+            self.recordingProcessStarted()
         except OSError as e:
             if e.errno == errno.ENOENT:
                 self.logger.error('FFMpeg executable not found!')
@@ -112,8 +125,14 @@ def getVideoFfmpegFlirt4Free(self, url, filename):
         if stderr is not None:
             stderr.close()
 
+        details = _tail_file(stderr_path)
+        http_status = _playlist_failure_status(details)
+        if http_status and not stopping.stop and self.running and not self.quitting:
+            self.handleRecordingPlaylistFailure(http_status, monotonic() - started_at)
+            error = True
+            return
+
         if process.returncode and process.returncode != 0 and process.returncode != 255:
-            details = _tail_file(stderr_path)
             return_code = _format_return_code(process.returncode)
             if details and _ffmpeg_input_has_no_video(details):
                 self.logger.warning(
@@ -142,8 +161,10 @@ def getVideoFfmpegFlirt4Free(self, url, filename):
                 pass
 
     thread = Thread(target=execute)
-    thread.start()
     self.stopDownload = lambda: stopping.pls_stop()
-    thread.join()
-    self.stopDownload = None
+    try:
+        thread.start()
+        thread.join()
+    finally:
+        self.stopDownload = None
     return not error

@@ -1,6 +1,7 @@
 import json
 import re
 from contextlib import closing
+from time import monotonic
 from urllib.parse import quote, urljoin
 
 import requests
@@ -24,13 +25,61 @@ class Flirt4Free(RoomIdBot):
     OFFLINE = 'F'
     CLOSED = 'N'
     BREAK = 'B'
+    playlist_retry_delays = (1, 2, 4, 8, 60)
 
     def __init__(self, username, room_id=None):
         super().__init__(username, room_id)
         self.getVideo = getVideoFfmpegFlirt4Free
 
     def _unknownStatus(self, reason):
-        return Status.UNKNOWN
+        return self._statusWithReason(Status.UNKNOWN, reason)
+
+    def _statusWithReason(self, status, reason):
+        diagnostic = (status, reason)
+        if diagnostic != getattr(self, '_last_status_diagnostic', None):
+            if reason:
+                self.logger.info(f'F4F status: {self.status_messages[status]}; reason: {reason}')
+            self._last_status_diagnostic = diagnostic
+        return status
+
+    @staticmethod
+    def _exceptionReason(error):
+        # Exception text can contain signed URLs, tokens or response bodies.
+        response = getattr(error, 'response', None)
+        if response is not None and isinstance(response.status_code, int):
+            return f'HTTP {response.status_code}'
+        return type(error).__name__
+
+    def _notePlaylistFailure(self, reason):
+        reasons = getattr(self, '_playlist_diagnostics', [])
+        if reason not in reasons:
+            reasons.append(reason)
+        self._playlist_diagnostics = reasons
+
+    def handleRecordingPlaylistFailure(self, http_status, recording_seconds):
+        # The main bot loop checks the room and obtains fresh keys/URLs before
+        # starting another file. Never pass the expired URL back to ffmpeg.
+        failures = getattr(self, '_playlist_failures', 0)
+        if recording_seconds >= 60:
+            failures = 0
+        delay = self.playlist_retry_delays[min(failures, len(self.playlist_retry_delays) - 1)]
+        self._playlist_failures = failures + 1
+        self._playlist_interrupted_at = monotonic()
+        self.lastInfo = {}
+        self.defer_download_attempt(delay)
+        self.logger.warning(
+            f'F4F playlist ended with HTTP {http_status} after {recording_seconds:.1f}s; '
+            f'rechecking room and refreshing stream URL in {delay}s'
+        )
+
+    def recordingProcessStarted(self):
+        interrupted_at = getattr(self, '_playlist_interrupted_at', None)
+        if interrupted_at is not None:
+            self.logger.info(
+                f'F4F recording attempt restarted with a refreshed URL '
+                f'{monotonic() - interrupted_at:.1f}s after playlist interruption'
+            )
+            self._playlist_interrupted_at = None
 
     def getWebsiteURL(self):
         return "https://www.flirt4free.com/?model=" + self.username
@@ -72,12 +121,14 @@ class Flirt4Free(RoomIdBot):
         return None
 
     def getVideoUrl(self):
+        self._playlist_diagnostics = []
         video_url = self.lastInfo.get('video_url')
         if not video_url:
             video_url = self._getWantedLivePlaylistFromStreamUrls(self.lastInfo.get('stream_urls', {}))
 
         if not video_url or not self._playlistHasMediaSegments(video_url):
-            self.logger.warning('F4F selected playlist has no media segments')
+            reasons = '; '.join(getattr(self, '_playlist_diagnostics', []))
+            self._statusWithReason(Status.OFFLINE, reasons or 'no selected media playlist')
             return None
         return video_url
 
@@ -144,9 +195,11 @@ class Flirt4Free(RoomIdBot):
                     return
 
     def _getRoomState(self, room_info):
+        self._room_state_failure = 'websocket returned no room state'
         room = room_info.get('config', {}).get('room', {})
         url = self._getChatWebsocketUrl(room, room_info.get('token_enc'), self.room_id)
         if not url:
+            self._room_state_failure = 'websocket configuration missing host, port or token'
             return None
 
         try:
@@ -166,7 +219,7 @@ class Flirt4Free(RoomIdBot):
                     self._refreshVideoKey(conn, room_state)
                 return room_state
         except (OSError, ValueError, WebSocketException) as e:
-            self.debug(f'Failed to read F4F room websocket: {e}')
+            self._room_state_failure = f'websocket room state request failed: {self._exceptionReason(e)}'
             return None
 
     def _getStreamUrls(self, room_state):
@@ -241,14 +294,30 @@ class Flirt4Free(RoomIdBot):
         self.logger.error('Invalid value for WANTED_RESOLUTION_PREFERENCE')
         return []
 
+    def getPlaylistVariants(self, url=None, m3u_data=None):
+        # Fetch here so the base implementation cannot log a signed URL in an
+        # exception. Keep variant parsing and selection behavior unchanged.
+        if m3u_data is not None:
+            return super().getPlaylistVariants(url, m3u_data=m3u_data)
+        try:
+            result = self.session.get(url, headers=self.headers, cookies=self.cookies, timeout=20)
+            if result.status_code != 200:
+                self._notePlaylistFailure(f'variant playlist HTTP {result.status_code}')
+                return None
+            return super().getPlaylistVariants(url, m3u_data=result.content.decode('utf-8'))
+        except (requests.exceptions.RequestException, ValueError, KeyError) as e:
+            self._notePlaylistFailure(f'variant playlist request or parsing failed: {self._exceptionReason(e)}')
+            return None
+
     def _playlistHasMediaSegments(self, url):
         try:
             result = self.session.get(url, headers=self.headers, cookies=self.cookies, timeout=20)
         except requests.exceptions.RequestException as e:
-            self.debug(f'Failed to fetch F4F media playlist: {e}')
+            self._notePlaylistFailure(f'media playlist request failed: {self._exceptionReason(e)}')
             return False
 
         if result.status_code != 200:
+            self._notePlaylistFailure(f'media playlist HTTP {result.status_code}')
             return False
 
         lines = [line.strip() for line in result.text.splitlines()]
@@ -260,6 +329,7 @@ class Flirt4Free(RoomIdBot):
             segment = next((value for value in lines[index + 1:] if value), '')
             if segment and not segment.startswith('#'):
                 return True
+        self._notePlaylistFailure('media playlist has no complete media segments')
         return False
 
     def _getWantedLivePlaylist(self, playlist_url, allow_unknown_video=False):
@@ -267,6 +337,7 @@ class Flirt4Free(RoomIdBot):
         if sources is None:
             return None
         if len(sources) == 0:
+            self._notePlaylistFailure('playlist has no variants or media segments')
             return None
 
         video_sources = [source for source in sources if self._sourceHasVideo(source)]
@@ -279,10 +350,12 @@ class Flirt4Free(RoomIdBot):
                     )
                     return source_url
             self.debug('F4F playlist has no video variants')
+            self._notePlaylistFailure('playlist has no advertised video variants')
             return None
 
         candidates = self._getWantedResolutionCandidates(video_sources)
         if not candidates:
+            self._notePlaylistFailure('no video variant matches configured resolution preference')
             self.logger.error("Couldn't select a resolution")
             return None
 
@@ -301,6 +374,7 @@ class Flirt4Free(RoomIdBot):
         return None
 
     def _getWantedLivePlaylistFromStreamUrls(self, stream_urls):
+        self._playlist_diagnostics = []
         playlist_urls = self._getPlaylistUrls(stream_urls)
         for playlist_url in playlist_urls:
             video_url = self._getWantedLivePlaylist(playlist_url)
@@ -315,51 +389,61 @@ class Flirt4Free(RoomIdBot):
 
     def getStatus(self):
         if self.room_id is None:
-            return Status.NOTEXIST
+            return self._statusWithReason(Status.NOTEXIST, 'room ID unavailable')
 
         try:
             room_info = self._getRoomInfo()
         except (requests.exceptions.RequestException, ValueError) as e:
-            return self._unknownStatus(f'failed to get room info: {e}')
+            return self._unknownStatus(f'room info request failed: {self._exceptionReason(e)}')
 
         self.lastInfo = {'room': room_info}
         if room_info.get('message') == 'Invalid Model':
-            return Status.OFFLINE
+            return self._statusWithReason(Status.OFFLINE, 'room API returned Invalid Model')
         if 'config' not in room_info:
-            return Status.OFFLINE
+            return self._statusWithReason(Status.OFFLINE, None)
 
         status = room_info['config'].get('room', {}).get('status')
         if status == self.PRIVATE:
-            return Status.PRIVATE
+            return self._statusWithReason(Status.PRIVATE, 'room API reports private show')
 
+        self._room_state_failure = 'websocket returned no room state'
         room_state = self._getRoomState(room_info)
         if not room_state:
-            return Status.OFFLINE
+            return self._statusWithReason(Status.OFFLINE, self._room_state_failure)
 
         self.lastInfo['room_state'] = room_state
         if room_state.get('room_state') == self.PRIVATE or room_state.get('state') == self.PRIVATE:
-            return Status.PRIVATE
+            return self._statusWithReason(Status.PRIVATE, 'websocket reports private show')
         if not self._isPublicRoomState(room_state):
-            return Status.OFFLINE
+            labels = {self.OPEN: 'open', self.PRIVATE: 'private', self.OFFLINE: 'offline',
+                      self.CLOSED: 'closed', self.BREAK: 'break'}
+            room_label = labels.get(room_state.get('room_state'), 'unknown')
+            state_label = labels.get(room_state.get('state'), 'unknown')
+            return self._statusWithReason(
+                Status.OFFLINE, f'websocket room is not public: room_state={room_label}, state={state_label}')
         if not self._getStreamKey(room_state):
-            return Status.OFFLINE
+            return self._statusWithReason(Status.OFFLINE, 'public room has no stream key after key refresh')
 
         try:
             stream_urls = self._getStreamUrls(room_state)
         except (requests.exceptions.RequestException, ValueError) as e:
-            return self._unknownStatus(f'failed to get stream URLs: {e}')
+            return self._unknownStatus(f'stream URL request failed: {self._exceptionReason(e)}')
 
         self.lastInfo['stream_urls'] = stream_urls
         if stream_urls.get('code') == 44:
-            return Status.NOTEXIST
+            return self._statusWithReason(Status.NOTEXIST, 'stream API returned code 44')
         if stream_urls.get('code') != 0:
-            return Status.OFFLINE
+            code = stream_urls.get('code')
+            code = code if isinstance(code, int) else 'missing or invalid'
+            return self._statusWithReason(Status.OFFLINE, f'stream API returned code {code}')
         if self._hasInvalidStreamKey(stream_urls):
-            return Status.OFFLINE
+            reason = 'stream API returned no playlist URLs' if not self._getPlaylistUrls(stream_urls) else 'all playlist URLs have key=nil'
+            return self._statusWithReason(Status.OFFLINE, reason)
 
         video_url = self._getWantedLivePlaylistFromStreamUrls(stream_urls)
         if not video_url:
-            return Status.OFFLINE
+            reasons = '; '.join(getattr(self, '_playlist_diagnostics', []))
+            return self._statusWithReason(Status.OFFLINE, reasons or 'no usable live media playlist')
 
         self.lastInfo['video_url'] = video_url
-        return Status.PUBLIC
+        return self._statusWithReason(Status.PUBLIC, None)
