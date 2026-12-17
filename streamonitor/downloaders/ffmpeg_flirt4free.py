@@ -86,9 +86,17 @@ def getVideoFfmpegFlirt4Free(self, url, filename):
     stopping = _Stopper()
     error = False
 
-    def execute():
+    def execute(video_only=False):
         nonlocal error
-        stderr_path = filename + '.stderr.log'
+        if video_only and (stopping.stop or not self.running or self.quitting):
+            return
+        process_cmd = cmd.copy()
+        if video_only:
+            audio_map = process_cmd.index('0:a?')
+            process_cmd[audio_map - 1:audio_map + 1] = ['-an']
+            output, extension = os.path.splitext(process_cmd[-1])
+            process_cmd[-1] = output + '-video-only' + extension
+        stderr_path = filename + ('.video-only' if video_only else '') + '.stderr.log'
         stderr = None
         process = None
         try:
@@ -98,7 +106,7 @@ def getVideoFfmpegFlirt4Free(self, url, filename):
                 startupinfo = subprocess.STARTUPINFO()
                 startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
             process = subprocess.Popen(
-                args=cmd, stdin=subprocess.PIPE, stderr=stderr, stdout=subprocess.DEVNULL, startupinfo=startupinfo)
+                args=process_cmd, stdin=subprocess.PIPE, stderr=stderr, stdout=subprocess.DEVNULL, startupinfo=startupinfo)
             started_at = monotonic()
             self.recordingProcessStarted()
         except OSError as e:
@@ -133,6 +141,16 @@ def getVideoFfmpegFlirt4Free(self, url, filename):
             return
 
         if process.returncode and process.returncode != 0 and process.returncode != 255:
+            if (not video_only and 'sample rate not set' in details.lower()
+                    and 'could not write header' in details.lower()
+                    and not stopping.stop and self.running and not self.quitting
+                    and self.sc == Status.PUBLIC):
+                self.logger.warning(
+                    'F4F audio parameters unavailable; retrying once without audio '
+                    '(output filename ends in -video-only)'
+                )
+                execute(video_only=True)
+                return
             return_code = _format_return_code(process.returncode)
             if details and _ffmpeg_input_has_no_video(details):
                 self.logger.warning(

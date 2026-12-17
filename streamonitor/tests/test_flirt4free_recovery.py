@@ -128,6 +128,62 @@ class Flirt4FreeRecoveryTests(unittest.TestCase):
         self.assertFalse(hasattr(bot, '_playlist_failures'))
 
 
+class Flirt4FreeAudioFallbackTests(unittest.TestCase):
+    audio_error = 'Audio: aac, 0 channels\nsample rate not set\nCould not write header\nConversion failed!'
+
+    def record(self, outcomes, stop=False):
+        bot = Mock(headers={'User-Agent': 'test'}, cookies=None, running=True, quitting=False,
+                   sc=Status.PUBLIC, filename_extra_suffix='')
+        commands = []
+
+        def popen(**kwargs):
+            commands.append(kwargs['args'])
+            code, details = outcomes[min(len(commands) - 1, len(outcomes) - 1)]
+            kwargs['stderr'].write(details.encode())
+            if stop:
+                bot.stopDownload()
+            process = Mock(returncode=code)
+            process.poll.return_value = code
+            return process
+
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(downloader.subprocess, 'Popen', side_effect=popen), \
+                patch.object(downloader, 'DEBUG', False), \
+                patch.object(downloader, 'SEGMENT_TIME', None):
+            result = downloader.getVideoFfmpegFlirt4Free(
+                bot, 'https://example.test/live', str(Path(folder) / 'test.mp4'))
+        return result, commands, bot
+
+    def test_invalid_audio_retries_once_as_video_only(self):
+        result, commands, bot = self.record([(1, self.audio_error), (0, '')])
+        self.assertTrue(result)
+        self.assertEqual(len(commands), 2)
+        self.assertIn('0:a?', commands[0])
+        self.assertNotIn('0:a?', commands[1])
+        self.assertIn('-an', commands[1])
+        self.assertIn('0:v:0', commands[1])
+        self.assertTrue(commands[1][-1].endswith('-video-only.mp4'))
+        self.assertNotEqual(commands[0][-1], commands[1][-1])
+        bot.logger.warning.assert_called_once()
+
+    def test_fallback_does_not_repeat_when_second_attempt_fails(self):
+        result, commands, _ = self.record([(1, self.audio_error)])
+        self.assertFalse(result)
+        self.assertEqual(len(commands), 2)
+
+    def test_normal_recording_and_other_errors_do_not_disable_audio(self):
+        for code, message in [(0, ''), (1, 'Could not write header: Permission denied')]:
+            with self.subTest(code=code):
+                result, commands, _ = self.record([(code, message)])
+                self.assertEqual(result, code == 0)
+                self.assertEqual(len(commands), 1)
+                self.assertIn('0:a?', commands[0])
+
+    def test_manual_stop_prevents_audio_fallback(self):
+        _, commands, _ = self.record([(1, self.audio_error)], stop=True)
+        self.assertEqual(len(commands), 1)
+
+
 class Flirt4FreeDiagnosticsTests(unittest.TestCase):
     def make_bot(self):
         bot = Flirt4Free.__new__(Flirt4Free)
