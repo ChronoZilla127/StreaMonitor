@@ -14,7 +14,7 @@ Inspired by [Recordurbate](https://github.com/oliverjrose99/Recordurbate)
 | DreamCam*      | `DC`          |                             |                        | No                    |
 | DreamCam VR*   | `DCVR`        |                             | for VR videos          | No                    |
 | FanslyLive     | `FL`          |    Falta de implementacion  |                        | Yes                   |
-| Flirt4Free     | `F4F`         |                             |                        | Yes                   |
+| Flirt4Free*    | `F4F`         |                             |                        | Yes                   |
 | MyFreeCams     | `MFC`         |                             |                        | Yes                   |
 | SexChat.hu     | `SCHU`        |                             | use the id as username | No                    |
 | StreaMate      | `SM`          | PornHubLive, PepperCams,... |                        | Yes                   |
