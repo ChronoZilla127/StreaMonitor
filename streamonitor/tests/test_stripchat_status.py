@@ -51,6 +51,24 @@ class StripChatStatusTests(unittest.TestCase):
         for call in get.call_args_list:
             self.assertIn('/models/123/cam?', call.args[0])
 
+    @patch.object(requests.Session, 'get')
+    def test_public_cam_flags_are_optional(self, get):
+        get.return_value = public_model()
+        model = self.create('123')
+        for cam, expected in (
+            ({'isCamAvailable': True}, Status.PUBLIC),
+            ({'isCamAvailable': True, 'isCamActive': False}, Status.UNKNOWN),
+            ({'isCamAvailable': False}, Status.UNKNOWN),
+            ({'isCamActive': True}, Status.UNKNOWN),
+            ({}, Status.UNKNOWN),
+            (None, Status.UNKNOWN),
+        ):
+            with self.subTest(cam=cam):
+                data = public_model().json()
+                data['cam'] = cam
+                get.return_value = response(200, data)
+                self.assertEqual(model.getStatus(), expected)
+
     @patch.object(requests.Session, 'get', return_value=response(404, {'error': 'Not Found'}))
     def test_confirmed_missing_account_stays_missing(self, get):
         self.assertEqual(self.create('example').sc, Status.NOTEXIST)
