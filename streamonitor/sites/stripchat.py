@@ -351,7 +351,8 @@ class StripChat(RoomIdBot):
                         break
 
         status = self.lastInfo['model'].get('status')
-        if status == "public" and self.lastInfo["isCamAvailable"] and self.lastInfo["isCamActive"]:
+        if (status == "public" and self.lastInfo.get("isCamAvailable")
+                and self.lastInfo.get("isCamActive", True)):
             return Status.PUBLIC
         if status in self._PRIVATE_STATUSES:
             return Status.PRIVATE
